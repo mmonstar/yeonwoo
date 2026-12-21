@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>법무실무 클래스 데모</title>
-<meta name="description" content="기업법무 변호사가 실제 사례로 설명하는 법무 실무 동영상 강의. 계약, 인사·노무, 주주총회, 투자, 개인정보, 공정거래, 지식재산, 채권 회수.">
-<meta name="claude:search" content="기업법무 변호사의 실무 강의를 소개하고 수강 신청을 받는 온라인 강의 사이트 데모입니다. 분야별 강의 목록, 추천 강좌, 강의 상세와 커리큘럼, 공지사항, 단체 수강 안내, 수강 신청서, 관리자 강의 등록 화면이 있습니다. 짙은 초록 상단바, 아이보리 배경, 주황 버튼을 쓴 따뜻한 학원형 교육 사이트 모양입니다. 온라인 강의, 이러닝, LMS 랜딩 페이지라고도 부릅니다.">
+<meta name="description" content="연우 법률사무소 황영일 변호사가 실제 사례로 설명하는 법무 실무 동영상 강의. 계약, 인사·노무, 주주총회, 투자, 개인정보, 공정거래, 지식재산, 채권 회수.">
+<meta name="claude:search" content="연우 법률사무소 황영일 변호사의 기업법무 실무 강의를 소개하고 수강 신청을 받는 온라인 강의 사이트 데모입니다. 분야별 강의 목록, 추천 강좌, 강의 상세와 커리큘럼, 공지사항, 단체 수강 안내, 수강 신청서, 관리자 강의 등록 화면이 있습니다. 짙은 초록 상단바, 아이보리 배경, 주황 버튼을 쓴 따뜻한 학원형 교육 사이트 모양입니다. 온라인 강의, 이러닝, LMS 랜딩 페이지라고도 부릅니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap">
 <style>
@@ -58,7 +58,7 @@ nav .cta:hover{background:#3a3f48}
 /* hero */
 .hero{padding:28px max(5vw,18px) 0}
 .hero .frame{position:relative;max-width:1160px;margin:0 auto;border-radius:14px;overflow:hidden;background:var(--green);min-height:clamp(440px,42vw,500px);display:flex;align-items:center}
-.hero .scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,40,35,.97) 0%,rgba(26,40,35,.9) 36%,rgba(26,40,35,.25) 62%,rgba(26,40,35,0) 80%)}
 .hero .copy{position:relative;width:min(560px,100%);padding:clamp(24px,4vw,40px);display:grid;gap:16px}
 .def{background:#fbf7ef;border:1px solid #e6d9c2;border-radius:4px;padding:18px 22px;box-shadow:0 0 0 4px rgba(251,247,239,.18)}
@@ -92,7 +92,10 @@ nav .cta:hover{background:#3a3f48}
 .slide{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(18px,3vw,40px)}
 .slide.on{display:grid}
 @media(max-width:820px){.slide{grid-template-columns:minmax(0,1fr)}}
-.slide svg{width:100%;height:auto;display:block;border-radius:2px}
+.ph-img{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;background:var(--green)}
+.ph-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-img .pv{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;background:rgba(31,47,42,.85);color:#fff;padding:6px 14px 6px 6px;border-radius:24px;font-size:14px}
+.ph-img .pv::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3.5 2.5 7.5 5 3.5 7.5z' fill='%23fff'/%3E%3C/svg%3E") center/12px no-repeat}
 .slide small{color:var(--orange2);font-weight:700;font-size:14px}
 .slide h3{font-size:clamp(22px,2.4vw,30px);color:var(--green);margin:6px 0 16px;line-height:1.4}
 .slide p{color:#4d5155;margin:0 0 28px}
@@ -159,8 +162,10 @@ table.ntc{width:100%;border-collapse:collapse;font-size:15px}
 /* instructor */
 .inst{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
 @media(max-width:860px){.inst{grid-template-columns:minmax(0,1fr)}}
-.portrait{position:relative;aspect-ratio:4/5;max-width:420px;border-radius:10px;overflow:hidden;background:#d9cbb5}
-.portrait svg{display:block;width:100%;height:100%}
+.portrait{position:relative;aspect-ratio:4/5;background:#fff;max-width:420px;border-radius:10px;overflow:hidden;background:#d9cbb5}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.portrait .cap{position:absolute;left:16px;bottom:16px;background:rgba(31,47,42,.9);color:#e7ece8;padding:8px 16px;border-radius:4px;font-size:15px}
+.portrait .cap b{color:#fff;font-size:18px;margin-right:4px}
 .inst blockquote{margin:22px 0 26px;font-family:'Noto Serif KR',serif;font-size:clamp(19px,2.1vw,23px);line-height:1.7;padding:18px 22px;background:#fff;border-left:3px solid var(--orange);color:#2c332f}
 .inst dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;margin:0;font-size:15.5px}
 .inst dt{color:var(--mute)}
@@ -177,7 +182,7 @@ table.ntc{width:100%;border-collapse:collapse;font-size:15px}
 .steps p{margin:0;color:var(--mute);font-size:15px}
 
 /* group */
-.group{background:var(--green);color:#fff}
+.group{background:linear-gradient(90deg,rgba(31,47,42,.97) 0%,rgba(31,47,42,.9) 55%,rgba(31,47,42,.82) 100%),url(assets/city.jpg) center/cover;color:#fff}
 .group .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 @media(max-width:860px){.group .wrap{grid-template-columns:minmax(0,1fr)}}
 .group .title{color:#fff}
@@ -311,49 +316,7 @@ footer .admin:hover{color:#fff;border-color:#fff}
 <main>
 <section class="hero" id="top">
   <div class="frame">
-    <svg class="scene" viewBox="0 0 1160 500" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55473a"/><stop offset=".6" stop-color="#8a7258"/><stop offset="1" stop-color="#b59a78"/></linearGradient>
-        <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98c5f"/><stop offset="1" stop-color="#8a6240"/></linearGradient>
-        <radialGradient id="lamp" cx=".78" cy=".1" r=".7"><stop offset="0" stop-color="#ffe7bf" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7bf" stop-opacity="0"/></radialGradient>
-        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4038"/><stop offset="1" stop-color="#15211d"/></linearGradient>
-      </defs>
-      <rect width="1160" height="500" fill="url(#wall)"/>
-      <rect x="980" y="40" width="120" height="170" fill="#e9dcc4" opacity=".35"/>
-      <line x1="1040" y1="40" x2="1040" y2="210" stroke="#cdb995" opacity=".4" stroke-width="3"/>
-      <rect width="1160" height="500" fill="url(#lamp)"/>
-      <path d="M0 330 L1160 300 L1160 500 L0 500Z" fill="url(#desk)"/>
-      <g opacity=".18" stroke="#5b3d24" stroke-width="2" fill="none"><path d="M0 360 C300 350 700 340 1160 330"/><path d="M0 410 C400 395 800 390 1160 372"/><path d="M0 460 C350 450 750 440 1160 430"/></g>
-      <!-- books -->
-      <g transform="translate(905 190)">
-        <rect x="0" y="80" width="210" height="34" rx="3" fill="#2b4a3f"/><rect x="8" y="88" width="120" height="3" fill="#d9b779"/><text x="14" y="106" font-family="Noto Serif KR,serif" font-size="13" fill="#e8cf9c">民 法 實 務</text>
-        <rect x="12" y="46" width="196" height="34" rx="3" fill="#7d3f2c"/><rect x="20" y="54" width="110" height="3" fill="#d9b779"/><text x="26" y="72" font-family="Noto Serif KR,serif" font-size="13" fill="#e8cf9c">商 法 · 會 社</text>
-        <rect x="-4" y="12" width="200" height="34" rx="3" fill="#2f3b4c"/><rect x="4" y="20" width="116" height="3" fill="#d9b779"/><text x="10" y="38" font-family="Noto Serif KR,serif" font-size="13" fill="#e8cf9c">勞 動 法 解 說</text>
-      </g>
-      <!-- laptop -->
-      <g transform="translate(560 160)">
-        <path d="M30 0 H330 a10 10 0 0 1 10 10 V190 H20 V10 a10 10 0 0 1 10 -10Z" fill="#c9ccd0"/>
-        <rect x="34" y="12" width="292" height="168" rx="3" fill="url(#scr)"/>
-        <rect x="52" y="30" width="120" height="132" rx="2" fill="#f6f1e6"/>
-        <g fill="#cbbfa8"><rect x="62" y="44" width="80" height="6"/><rect x="62" y="58" width="96" height="4"/><rect x="62" y="68" width="88" height="4"/><rect x="62" y="78" width="92" height="4"/></g>
-        <rect x="58" y="92" width="108" height="22" fill="#c4703a" opacity=".3"/>
-        <g fill="#cbbfa8"><rect x="62" y="122" width="90" height="4"/><rect x="62" y="132" width="70" height="4"/></g>
-        <circle cx="250" cy="82" r="26" fill="#c4703a"/><path d="M243 70 L263 82 L243 94Z" fill="#fff"/>
-        <rect x="190" y="130" width="120" height="4" rx="2" fill="#4b6358"/><rect x="190" y="130" width="52" height="4" rx="2" fill="#f0b383"/>
-        <text x="190" y="152" font-family="Noto Sans KR,sans-serif" font-size="10" fill="#d6ddd8">3강 · 손해배상 조항</text>
-        <path d="M0 190 H360 L372 204 a6 6 0 0 1 -5 8 H-7 a6 6 0 0 1 -5 -8Z" fill="#aeb2b7"/>
-        <rect x="150" y="192" width="60" height="5" rx="2" fill="#93979c"/>
-      </g>
-      <!-- notebook + pen -->
-      <g transform="translate(560 392) rotate(-4)">
-        <rect width="250" height="86" rx="3" fill="#f7f2e7"/><line x1="125" y1="0" x2="125" y2="86" stroke="#d8cdb8"/>
-        <g stroke="#c9bda5" stroke-width="2"><line x1="14" y1="22" x2="110" y2="22"/><line x1="14" y1="38" x2="100" y2="38"/><line x1="14" y1="54" x2="108" y2="54"/><line x1="140" y1="22" x2="236" y2="22"/><line x1="140" y1="38" x2="220" y2="38"/></g>
-        <path d="M150 70 L250 40" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round"/><path d="M150 70 L162 66" stroke="#c9a46a" stroke-width="6" stroke-linecap="round"/>
-      </g>
-      <!-- cup + plant -->
-      <g transform="translate(470 300)"><ellipse cx="40" cy="66" rx="48" ry="9" fill="#5b3d24" opacity=".25"/><path d="M10 10 H70 V52 a14 14 0 0 1 -14 14 H24 a14 14 0 0 1 -14 -14Z" fill="#efe8dc"/><path d="M70 22 a14 14 0 0 1 0 26" stroke="#efe8dc" stroke-width="7" fill="none"/><ellipse cx="40" cy="12" rx="29" ry="5" fill="#9a6a3c"/></g>
-      <g transform="translate(1010 92)"><path d="M30 70 C10 40 0 20 18 0 C30 22 34 44 30 70Z" fill="#4e7a5c"/><path d="M34 70 C40 36 56 18 76 12 C70 40 56 58 34 70Z" fill="#5f8c69"/><path d="M28 72 C20 54 -6 46 -18 50 C-8 66 10 72 28 72Z" fill="#456d52"/><path d="M8 70 H58 L52 110 H14Z" fill="#c98f62"/></g>
-    </svg>
+    <img class="scene" src="assets/hero-desk.jpg" alt="" width="1200" height="803" fetchpriority="high">
     <div class="shade"></div>
     <div class="copy">
       <div class="def">
@@ -362,7 +325,7 @@ footer .admin:hover{color:#fff;border-color:#fff}
       </div>
       <div class="msg">
         <h1>법은 현장에서 써야 남습니다.</h1>
-        <p>검색하면 조문은 금방 찾을 수 있습니다. 하지만 우리 회사 계약서에 어떻게 적용할지는 사례로 익혀야 합니다. <em>기업법무 변호사</em>가 실무 담당자가 매일 부딪히는 문제를 짧은 영상 강의로 직접 설명합니다.</p>
+        <p>검색하면 조문은 금방 찾을 수 있습니다. 하지만 우리 회사 계약서에 어떻게 적용할지는 사례로 익혀야 합니다. 기업 사건을 주로 맡는 현직 변호사, <em>연우 법률사무소 황영일 변호사</em>가 실무 담당자가 매일 부딪히는 문제를 짧은 영상 강의로 직접 설명합니다.</p>
         <div class="btns" style="display:flex;flex-wrap:wrap;gap:10px"><a class="b1" href="#courses">강의 둘러보기</a><a class="b2" href="#apply">수강 신청</a></div>
         <div class="facts"><span><b id="stCat">8개 분야</b> 실무 주제</span><span><b id="stLec">40강</b> 단위 강의</span><span><b>1강 무료</b> 샘플 공개</span></div>
       </div>
@@ -375,7 +338,7 @@ footer .admin:hover{color:#fff;border-color:#fff}
     <div class="pt"><span class="n">01</span><h3>사례 중심 설명</h3><p>실제로 자주 생기는 분쟁과 계약 사례로, 무엇을 확인하고 어떻게 고쳐야 하는지 설명합니다.</p><a href="#courses">자세히 보기</a></div>
     <div class="pt"><span class="n">02</span><h3>짧은 단위 강의</h3><p>한 강에 한 주제. 업무 중 필요한 부분만 골라 보고, 체크리스트로 바로 적용합니다.</p><a href="#courses">자세히 보기</a></div>
     <div class="pt"><span class="n">03</span><h3>법 개정 반영</h3><p>강의마다 촬영일과 기준 법령일을 표시하고, 관련 법이 바뀌면 강의를 다시 만듭니다.</p><a href="#faq">자세히 보기</a></div>
-    <div class="pt"><span class="n">04</span><h3>현직 변호사 직강</h3><p>기업 자문을 맡고 있는 변호사가 현장에서 실제로 받는 질문을 바탕으로 강의를 설계합니다.</p><a href="#instructor">자세히 보기</a></div>
+    <div class="pt"><span class="n">04</span><h3>현직 변호사 직강</h3><p>기업 사건을 주로 맡는 황영일 변호사가 현장에서 실제로 받는 질문을 바탕으로 강의를 설계합니다.</p><a href="#instructor">자세히 보기</a></div>
   </div>
 </section>
 
@@ -408,7 +371,7 @@ footer .admin:hover{color:#fff;border-color:#fff}
       </div>
       <div class="chips" id="chips" role="group" aria-label="분야 선택"></div>
       <div class="grid" id="list"></div>
-      <div class="note">강의 제목과 구성은 데모용 예시이며, 강사와 촬영 일정이 정해지면 바뀝니다.</div>
+      <div class="note">강의 제목과 구성은 예시이며, 촬영 일정이 정해지면 바뀔 수 있습니다.</div>
     </div>
   </div>
 </section>
@@ -416,23 +379,19 @@ footer .admin:hover{color:#fff;border-color:#fff}
 <section class="band beige" id="instructor">
   <div class="wrap inst">
     <div class="portrait">
-      <svg viewBox="0 0 400 500" aria-hidden="true">
-        <defs><linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3d6c0"/><stop offset="1" stop-color="#bfa784"/></linearGradient></defs>
-        <rect width="400" height="500" fill="url(#pbg)"/>
-        <g opacity=".5"><rect x="24" y="40" width="130" height="200" fill="#d7c6a8"/><rect x="36" y="60" width="18" height="70" fill="#2b4a3f"/><rect x="58" y="66" width="16" height="64" fill="#7d3f2c"/><rect x="78" y="58" width="20" height="72" fill="#2f3b4c"/><rect x="102" y="70" width="14" height="60" fill="#8a6a3c"/><rect x="36" y="150" width="20" height="70" fill="#7d3f2c"/><rect x="60" y="156" width="16" height="64" fill="#2b4a3f"/><rect x="80" y="148" width="22" height="72" fill="#5a4a3a"/></g>
-        <circle cx="230" cy="190" r="70" fill="#5b4636"/>
-        <path d="M80 500 C90 360 150 300 230 300 C310 300 370 360 380 500Z" fill="#2a4038"/>
-        <path d="M200 302 L230 380 L260 302" fill="#f4efe6"/><path d="M224 320 L230 410 L236 320Z" fill="#c4703a"/>
-      </svg>
+      <img src="assets/hwang-youngil.jpg" alt="황영일 변호사" width="800" height="800" loading="lazy">
+      <span class="cap"><b>황영일</b> 변호사</span>
     </div>
     <div>
       <span class="eyebrow">INSTRUCTOR</span>
-      <h2 class="title"><b>기업법무 변호사가</b><br>직접 가르칩니다</h2>
-      <blockquote>“계약서 한 줄, 의사록 한 장이 회사를 지킵니다. 현장에서 실제로 묻는 질문에 답하는 강의를 만듭니다.”</blockquote>
+      <h2 class="title"><b>황영일 변호사</b>가<br>직접 가르칩니다</h2>
+      <p class="lead">연우 법률사무소 공동 대표 · 기업법무팀 대표변호사</p>
+      <blockquote>기업 사건을 주로 맡아 온 현장 경험을 바탕으로, 실무 담당자가 실제로 묻는 질문에 답하는 강의를 만듭니다.</blockquote>
       <dl>
-        <dt>전문 분야</dt><dd>계약, 회사법, 인사·노무, 투자·M&amp;A 자문</dd>
+        <dt>소속</dt><dd>연우 법률사무소 (2009년 설립) 공동 대표</dd>
+        <dt>주요 업무</dt><dd>기업 사건 · 계약 검토 · 기업투자 · 상사거래 · 회사 운영</dd>
         <dt>강의 방식</dt><dd>사례 설명 + 실무 체크리스트 제공</dd>
-        <dt>약력</dt><dd>정식 오픈 때 게시합니다</dd>
+        <dt>약력</dt><dd>자세한 약력은 정식 오픈 때 게시합니다</dd>
       </dl>
     </div>
   </div>
@@ -578,7 +537,7 @@ footer .admin:hover{color:#fff;border-color:#fff}
         <div class="serif">수강 신청 접수 중</div>
         <dl>
           <dt>구성</dt><dd id="dn"></dd>
-          <dt>강사</dt><dd>기업법무 변호사</dd>
+          <dt>강사</dt><dd>황영일 변호사</dd>
           <dt>시청</dt><dd>PC·모바일</dd>
           <dt>결제</dt><dd>지금은 신청만 받습니다</dd>
         </dl>
@@ -761,7 +720,7 @@ function list(){
   $('list').innerHTML=r.length?r.map(x=>`<button type="button" class="card" data-id="${esc(x.id)}">
     <div class="art"><em>${esc(x.g||'§')}</em><span class="k">${esc(x.cat)}</span><span class="pv">1강 미리보기</span></div>
     <div class="body"><strong>${esc(x.t)}${x.admin?'<span class="new">NEW</span>':''}</strong>
-      <div class="meta"><span>기업법무 변호사</span><span>총 ${x.l.length}강</span><span>PC·모바일</span></div>
+      <div class="meta"><span>황영일 변호사</span><span>총 ${x.l.length}강</span><span>PC·모바일</span></div>
       <div class="foot"><span class="free">1강 무료 샘플</span><span class="go">커리큘럼 보기 →</span></div></div>
   </button>`).join(''):'<div class="empty">찾는 강의가 없습니다. 다른 검색어나 분야를 골라 보세요.</div>';
 }
@@ -776,7 +735,7 @@ function hide(ov){ov.classList.remove('on');if(ov.id==='ov')$('dp').innerHTML=''
 function open(id){
   const x=C.find(c=>c.id===id);if(!x)return;
   $('dc').textContent=x.cat;$('dt').textContent=x.t;
-  $('dm').innerHTML=`<span>기업법무 변호사</span><span>총 ${x.l.length}강</span><span>1강 무료 샘플</span>`;
+  $('dm').innerHTML=`<span>황영일 변호사</span><span>총 ${x.l.length}강</span><span>1강 무료 샘플</span>`;
   $('dn').textContent=`총 ${x.l.length}강 · 1강 무료`;
   const vid=ytId(x.yt);
   $('dp').innerHTML=vid?`<iframe src="https://www.youtube-nocookie.com/embed/${vid}" title="${esc(x.t)} 샘플 강의" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`
@@ -869,15 +828,8 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(x=>({분야:x
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const pick=['contract','labor','invest'];
-const tone=[['#2a4038','#f3e6d0'],['#7a5236','#f6ead6'],['#3f4a52','#ece3d3']];
-const art=(x,k)=>`<svg viewBox="0 0 560 315" role="img" aria-label="${esc(x.cat)} 강의 표지 그림"><rect width="560" height="315" fill="${tone[k][0]}"/>
-<text x="520" y="290" text-anchor="end" font-family="Noto Serif KR,serif" font-size="230" fill="${tone[k][1]}" opacity=".14">${esc(x.g||'§')}</text>
-<g transform="translate(60 46) rotate(-3)"><rect x="8" y="8" width="210" height="236" rx="3" fill="#000" opacity=".22"/><rect width="210" height="236" rx="3" fill="#fbf7ef"/>
-<text x="22" y="36" font-family="Noto Serif KR,serif" font-size="16" font-weight="700" fill="#1f2f2a">${esc(x.cat)}</text>
-<g fill="#ddd3c1"><rect x="22" y="52" width="160" height="6"/><rect x="22" y="68" width="140" height="6"/></g>
-${x.l.slice(0,5).map((l,i)=>`<text x="22" y="${104+i*26}" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#4d5155">${i+1}. ${esc(l.length>14?l.slice(0,14)+'…':l)}</text>`).join('')}</g>
-<circle cx="400" cy="160" r="44" fill="#c4703a"/><path d="M386 140 L420 160 L386 180Z" fill="#fff"/>
-<text x="400" y="236" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-size="14" fill="#f1ece3">1강 무료 샘플</text></svg>`;
+const pic={contract:'assets/feat-contract.jpg',labor:'assets/feat-justice.jpg',invest:'assets/feat-invest.jpg'};
+const art=(x,k)=>`<div class="ph-img"><img src="${pic[x.id]}" alt="" loading="lazy"><span class="pv">1강 무료 샘플</span></div>`;
 let at=0,xs=[];
 function draw(){
   const all=window.lpc?window.lpc.all():[];
