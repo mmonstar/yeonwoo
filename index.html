@@ -248,6 +248,15 @@ footer .admin:hover{color:#fff;border-color:#fff}
 .adm th{color:var(--mute);font-weight:500;border-top:1px solid var(--ink)}
 .adm td button{border:1px solid var(--line);background:none;color:var(--ink);padding:4px 10px;font-size:13px;min-height:32px}
 .warn{background:var(--paper);border-left:3px solid var(--gold);padding:14px 18px;font-size:14px;color:var(--mute)}
+.adm h4{font-size:18px;margin:0 0 10px}
+.adm .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.adm .row .submit,.adm .row button{min-height:44px;white-space:nowrap;grid-column:auto;width:auto;padding-inline:24px;margin:0}
+.adm fieldset{border:0;padding:0;margin:0;min-width:0}
+.adm fieldset:disabled{opacity:.45}
+.adm .ok{color:var(--navy2,#24406b);font-size:14px;margin:6px 0 0}
+.adm .bad{color:#b3261e;font-size:14px;margin:6px 0 0}
+.adm details{font-size:14px;color:var(--mute)}
+.adm details ol{padding-left:20px;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -532,7 +541,33 @@ footer .admin:hover{color:#fff;border-color:#fff}
       <button class="x" id="ax" aria-label="닫기">×</button>
     </div>
     <div class="adm">
-      <div class="warn">데모용 화면입니다. 등록한 강의는 이 브라우저에만 저장되며, 정식 사이트에서는 관리자 로그인 뒤에만 이 화면이 열립니다.</div>
+      <section aria-labelledby="k_h">
+        <h4 class="serif" id="k_h">1. 관리자 키 연결</h4>
+        <div class="row">
+          <div class="f"><label for="a_key">GitHub 관리자 키</label><input id="a_key" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_로 시작하는 키"></div>
+          <button class="submit" type="button" id="a_conn">연결</button>
+        </div>
+        <p class="hint" id="a_kst" role="status">키를 연결해야 저장할 수 있습니다. 키는 이 브라우저에만 보관되고 사이트에는 올라가지 않습니다.</p>
+        <details><summary>관리자 키 만드는 법 (처음 한 번)</summary><ol>
+          <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 키 만들기 화면</a>을 엽니다.</li>
+          <li>Repository access에서 <b>Only select repositories</b> → <b>yeonwoo</b>만 고릅니다.</li>
+          <li>Permissions에서 <b>Contents</b>를 <b>Read and write</b>로 바꿉니다.</li>
+          <li>만들어진 키를 위 칸에 붙여 넣고 연결을 누릅니다.</li>
+        </ol></details>
+      </section>
+      <fieldset id="a_fs" disabled>
+      <section aria-labelledby="v_h" style="margin-bottom:28px">
+        <h4 class="serif" id="v_h">2. 강의에 샘플 영상 넣기</h4>
+        <form id="vform" novalidate>
+          <div class="f"><label for="v_c">강의</label><select id="v_c"></select></div>
+          <div class="f"><label for="v_yt">유튜브 주소</label><input id="v_yt" type="url" placeholder="https://youtu.be/... (비우면 영상 삭제)"></div>
+          <div class="f w"><span class="hint">유튜브에 '일부공개'로 올린 영상 주소를 넣으세요. 1강 무료 샘플로 재생됩니다. 저장 후 1~2분 뒤 사이트에 반영됩니다.</span></div>
+          <div class="err w f" id="verr" role="alert"></div>
+          <button class="submit" type="submit">영상 저장</button>
+        </form>
+      </section>
+      <section aria-labelledby="n_h">
+      <h4 class="serif" id="n_h">3. 새 강의 등록</h4>
       <form id="aform" novalidate>
         <div class="f"><label for="a_cat">분야 <em>*</em></label><input id="a_cat" list="a_cats" placeholder="예: 계약"><datalist id="a_cats"></datalist></div>
         <div class="f"><label for="a_t">강의명 <em>*</em></label><input id="a_t" placeholder="예: 비밀유지계약서 검토"></div>
@@ -542,8 +577,10 @@ footer .admin:hover{color:#fff;border-color:#fff}
         <div class="err w f" id="aerr" role="alert"></div>
         <button class="submit" type="submit">강의 등록</button>
       </form>
+      </section>
+      </fieldset>
       <div>
-        <h4 class="serif" style="font-size:18px;margin-bottom:10px">등록한 강의</h4>
+        <h4 class="serif" style="font-size:18px;margin-bottom:10px">새로 등록한 강의</h4>
         <div id="alist"></div>
       </div>
     </div>
@@ -578,24 +615,85 @@ const BASE=[
   w:['미수금을 관리하는 재무·영업 담당자','거래처 부도에 대비하려는 회사'],
   l:['채권 확인과 증거 정리','내용증명 보내기','지급명령과 소송','가압류와 강제집행','소멸시효 관리']}
 ];
-const KEY='lpc-admin-courses';
+// 강의 데이터는 저장소의 data/lectures.json에 있고, 관리자 화면에서 저장하면 GitHub에 바로 커밋됩니다.
+// { "videos": { 기본강의id: 유튜브주소 }, "courses": [ 관리자가 등록한 강의 ] }
+const REPO='mmonstar/yeonwoo',FILE='data/lectures.json',BRANCH='main',TOKEN_KEY='lpc-admin-key';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-let added=[];
-try{added=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(added))added=[];}catch{added=[];}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(added));}catch{}};
+const norm=d=>({videos:d&&typeof d.videos==='object'&&d.videos||{},courses:Array.isArray(d&&d.courses)?d.courses:[]});
+let data=norm();
 let C=[];
 let cur='전체';
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);return m?m[1]:'';};
 
 function rebuild(){
-  C=[...BASE,...added];
+  C=[...BASE.map(x=>({...x,yt:data.videos[x.id]||''})),...data.courses.map(x=>({...x,admin:1,w:x.w||[],l:x.l||[]}))];
   const cats=[...new Set(C.map(x=>x.cat))];
   if(cur!=='전체'&&!cats.includes(cur))cur='전체';
   $('stCat').textContent=`${cats.length}개 분야`;
   $('stLec').textContent=`${C.reduce((n,x)=>n+x.l.length,0)}강`;
   $('a_cats').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
-  chips();list();sel();adminList();
+  chips();list();sel();adminList();vsel();
+}
+function vsel(){
+  const v=$('v_c').value;
+  $('v_c').innerHTML=C.map(x=>`<option value="${esc(x.id)}">[${esc(x.cat)}] ${esc(x.t)}${ytId(x.yt)?' · 영상 있음':''}</option>`).join('');
+  if(C.some(x=>x.id===v))$('v_c').value=v;
+  vfill();
+}
+function vfill(){const x=C.find(c=>c.id===$('v_c').value);$('v_yt').value=x&&x.yt||'';}
+
+// ── GitHub 저장 ──
+let key='',live=false;
+try{key=localStorage.getItem(TOKEN_KEY)||'';}catch{}
+const b64e=str=>{const b=new TextEncoder().encode(str);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(o);};
+const b64d=c=>new TextDecoder().decode(Uint8Array.from(atob(c.replace(/\s/g,'')),ch=>ch.charCodeAt(0)));
+async function api(path,opt={}){
+  const r=await fetch(`https://api.github.com/repos/${REPO}${path}`,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${key}`,...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(r.status===401)throw new Error('관리자 키가 맞지 않거나 만료되었습니다.');
+  if(r.status===403)throw new Error('이 키에는 저장 권한이 없습니다. Contents를 Read and write로 만들어 주세요.');
+  return r;
+}
+async function readRemote(){
+  const r=await api(`/contents/${FILE}?ref=${BRANCH}&t=${Date.now()}`);
+  if(r.status===404)return {d:norm(),sha:undefined};
+  if(!r.ok)throw new Error(`데이터를 읽지 못했습니다. (${r.status})`);
+  const j=await r.json();
+  return {d:norm(JSON.parse(b64d(j.content))),sha:j.sha};
+}
+// 최신 데이터를 받아 change를 적용하고 커밋합니다. 다른 저장과 겹치면 한 번 더 시도합니다.
+async function commit(change,msg){
+  for(let n=0;n<2;n++){
+    const {d,sha}=await readRemote();
+    change(d);
+    const r=await api(`/contents/${FILE}`,{method:'PUT',body:JSON.stringify({message:msg,branch:BRANCH,sha,content:b64e(JSON.stringify(d,null,2)+'\n')})});
+    if(r.ok){data=d;rebuild();return;}
+    if(r.status!==409&&r.status!==422)throw new Error(`저장하지 못했습니다. (${r.status})`);
+  }
+  throw new Error('다른 저장과 겹쳤습니다. 잠시 뒤 다시 시도해 주세요.');
+}
+function kst(t,bad){const e=$('a_kst');e.textContent=t;e.className=bad?'bad':'ok';}
+async function connect(k,quiet){
+  key=k.trim();if(!key){kst('관리자 키를 넣어 주세요.',1);return;}
+  $('a_conn').disabled=true;
+  try{
+    const {d}=await readRemote();
+    data=d;live=true;rebuild();
+    try{localStorage.setItem(TOKEN_KEY,key);}catch{}
+    $('a_fs').disabled=false;$('a_key').value='';
+    kst('연결되었습니다. 저장하면 1~2분 뒤 모든 방문자에게 반영됩니다.');
+    $('a_conn').textContent='다시 연결';
+  }catch(err){
+    $('a_fs').disabled=true;
+    if(!quiet)kst(err.message==='Failed to fetch'?'GitHub에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.':err.message,1);
+    if(/키/.test(err.message)){try{localStorage.removeItem(TOKEN_KEY);}catch{}}
+  }finally{$('a_conn').disabled=false;}
+}
+async function busy(btn,errEl,fn,done){
+  btn.disabled=true;const t=btn.textContent;btn.textContent='저장 중…';errEl.textContent='';
+  try{await fn();errEl.className='ok w f';errEl.textContent=done;}
+  catch(err){errEl.className='err w f';errEl.textContent=err.message;}
+  finally{btn.disabled=false;btn.textContent=t;}
 }
 function chips(){
   const cats=['전체',...new Set(C.map(x=>x.cat))];
@@ -633,6 +731,7 @@ function open(id){
   show($('ov'),$('dx'));
 }
 function adminList(){
+  const added=data.courses;
   $('alist').innerHTML=added.length?`<table><thead><tr><th>분야</th><th>강의명</th><th>강 수</th><th>샘플</th><th><span class="vh">삭제</span></th></tr></thead><tbody>${
     added.map(x=>`<tr><td>${esc(x.cat)}</td><td>${esc(x.t)}</td><td>${x.l.length}</td><td>${ytId(x.yt)?'있음':'없음'}</td><td><button type="button" data-del="${esc(x.id)}">삭제</button></td></tr>`).join('')
   }</tbody></table>`:'<p class="hint" style="margin:0">아직 등록한 강의가 없습니다.</p>';
@@ -647,7 +746,21 @@ for(const o of [$('ov'),$('aov')])o.addEventListener('click',e=>{if(e.target===o
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=[...document.querySelectorAll('.ov.on')].pop();if(o)hide(o);});
 $('dgo').addEventListener('click',()=>{const id=$('dgo').dataset.id;hide($('ov'));$('cs').value=id;$('apply').scrollIntoView();$('nm').focus({preventScroll:true});});
 $('grpGo').addEventListener('click',()=>{$('pp').value='6~20명';});
-$('admOpen').addEventListener('click',()=>show($('aov'),$('a_cat')));
+$('admOpen').addEventListener('click',()=>show($('aov'),$('a_fs').disabled?$('a_key'):$('v_c')));
+$('a_conn').addEventListener('click',()=>connect($('a_key').value||key));
+$('a_key').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();connect($('a_key').value);}});
+$('v_c').addEventListener('change',vfill);
+$('vform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const id=$('v_c').value,u=$('v_yt').value.trim(),x=C.find(c=>c.id===id);
+  if(!x)return;
+  if(u&&!ytId(u)){$('verr').className='err w f';$('verr').textContent='유튜브 주소를 확인해 주세요.';return;}
+  busy(e.submitter||$('vform').querySelector('.submit'),$('verr'),()=>commit(d=>{
+    if(BASE.some(b=>b.id===id)){if(u)d.videos[id]=u;else delete d.videos[id];}
+    else{const c=d.courses.find(c=>c.id===id);if(!c)throw new Error('이 강의가 이미 삭제되었습니다.');c.yt=u;}
+  },`영상 ${u?'등록':'삭제'}: ${x.t}`),u?'저장했습니다. 1~2분 뒤 사이트에 반영됩니다.':'영상을 뺐습니다. 1~2분 뒤 사이트에 반영됩니다.');
+});
+if(key)connect(key,1);
 
 $('aform').addEventListener('submit',e=>{
   e.preventDefault();
@@ -660,11 +773,16 @@ $('aform').addEventListener('submit',e=>{
   if(miss.length){$('aerr').textContent=`${miss.join(', ')} 항목을 확인해 주세요.`;return;}
   $('aerr').textContent='';
   const ex=C.find(x=>x.cat===v('a_cat'));
-  added.push({id:'a'+Date.now().toString(36),admin:1,cat:v('a_cat'),t:v('a_t'),g:ex?ex.g:'§',yt:v('a_yt'),w:lines('a_w'),l:lines('a_l')});
-  save();$('aform').reset();rebuild();
-  $('aerr').textContent='등록했습니다. 강의 목록에 바로 나타납니다.';
+  const c={id:'a'+Date.now().toString(36),cat:v('a_cat'),t:v('a_t'),g:ex?ex.g:'§',yt:v('a_yt'),w:lines('a_w'),l:lines('a_l')};
+  busy(e.submitter||$('aform').querySelector('.submit'),$('aerr'),async()=>{await commit(d=>{d.courses.push(c);},`강의 등록: ${c.t}`);$('aform').reset();},'등록했습니다. 1~2분 뒤 사이트 강의 목록에 나타납니다.');
 });
-$('alist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;added=added.filter(x=>x.id!==b.dataset.del);save();rebuild();});
+$('alist').addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  if($('a_fs').disabled){kst('먼저 관리자 키를 연결해 주세요.',1);$('a_key').focus();return;}
+  const id=b.dataset.del,x=C.find(c=>c.id===id);
+  b.disabled=true;b.textContent='삭제 중…';
+  commit(d=>{d.courses=d.courses.filter(c=>c.id!==id);},`강의 삭제: ${x?x.t:id}`).catch(err=>{kst(err.message,1);b.disabled=false;b.textContent='삭제';});
+});
 
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
@@ -685,6 +803,7 @@ $('form').addEventListener('submit',e=>{
 });
 
 rebuild();
+fetch(`${FILE}?t=${Date.now()}`,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&!live){data=norm(d);rebuild();}}).catch(()=>{});
 addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(x=>({분야:x.cat,강의:x.t,커리큘럼:x.l.join(' / ')}))));
 }
 </script>
