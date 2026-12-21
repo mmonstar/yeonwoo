@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>법무실무 클래스 데모</title>
+<meta name="claude:search" content="기업법무 변호사의 실무 강의를 소개하고 수강 신청을 받는 온라인 강의 사이트 데모입니다. 분야별 강의 목록, 강의 상세와 커리큘럼, 수강 신청서가 있습니다. 짙은 남색 첫 화면에 강의 플레이어 그림이 있는 고급스러운 교육 사이트 모양입니다. 온라인 강의, 이러닝, LMS 랜딩 페이지라고도 부릅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1422);--ink:light-dark(#17202b,#e8eef6);--mute:light-dark(#56616f,#a9b7c9);
+--navy:#10233d;--navy2:light-dark(#1d3a5f,#7fb0ff);--soft:light-dark(#f3f6fa,#111e31);--line:light-dark(#dde3ea,#243650);
+--acc:#7fb0ff;--card:light-dark(#ffffff,#0f1b2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Noto Serif KR',serif;line-height:1.2;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px)}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid #22385a}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px)}
+.logo{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--acc);border-radius:50%;font-style:normal;font-size:16px;color:var(--acc)}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;align-items:center}
+nav a{padding:10px 0;color:#d5e0ef}nav a:hover{color:#fff}
+nav .cta{padding:9px 18px;border-radius:6px;background:#fff;color:var(--navy);font-weight:700}
+
+/* hero */
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{color:#b9cbe4;font-size:15px;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,4.8vw,52px);line-height:1.15}
+.hero p{color:#d5e0ef;font-size:17px;max-width:34em;margin:22px 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.b1,.b2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:6px;font-weight:700;border:0}
+.b1{background:#fff;color:var(--navy)}
+.b2{background:transparent;color:#fff;border:1px solid #8aa3c6}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;color:#b9cbe4;font-size:14px}
+.facts b{display:block;color:#fff;font-size:20px;font-family:'Noto Serif KR',serif}
+.hero svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+
+/* categories + courses */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px}
+.head p{margin:8px 0 0;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{min-height:46px;width:min(260px,100%);padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chips button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:22px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);text-align:left;padding:0;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(16,35,61,.14)}
+.art{position:relative;height:150px;padding:18px 20px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.art span{position:relative;font-family:'Noto Serif KR',serif;font-size:24px;font-weight:700}
+.art em{position:absolute;right:-6px;top:-34px;font-style:normal;font-family:'Noto Serif KR',serif;font-size:150px;line-height:1;opacity:.13}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body strong{font-size:17px;line-height:1.45}
+.body small{color:var(--mute);font-size:14px}
+.more{margin-top:auto;padding-top:8px;color:var(--navy2);font-weight:700;font-size:14px}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+
+/* steps */
+.soft{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0;margin-top:30px;border-top:2px solid var(--navy2)}
+.steps div{padding:22px 22px 6px 0}
+.steps b{display:block;font-family:'Noto Serif KR',serif;font-size:20px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute)}
+.steps i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;margin-bottom:12px}
+
+/* apply */
+.apply .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px)}
+@media(max-width:860px){.apply .wrap{grid-template-columns:minmax(0,1fr)}}
+.apply aside p{color:var(--mute)}
+.apply ul{padding-left:18px;color:var(--mute);margin:18px 0 0}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+.f{display:flex;flex-direction:column;gap:6px}.f.w{grid-column:1/-1}
+label{font-size:14px;font-weight:500}
+label em{color:#c2410c;font-style:normal}
+.f input,.f select,.f textarea{min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.f textarea{min-height:96px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}
+.chk input{width:22px;height:22px;margin-top:1px;flex:none}
+.err{color:#c2410c;font-size:14px;min-height:1px}
+.submit{grid-column:1/-1;min-height:52px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;font-size:17px}
+.done{grid-column:1/-1;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:20px}
+.done h3{font-size:20px;margin-bottom:6px}
+.done p{margin:0;color:var(--mute)}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;min-height:28px}
+details p{margin:10px 0 0;color:var(--mute)}
+
+footer{background:var(--navy);color:#b9cbe4;font-size:14px}
+footer p{margin:4px 0}
+
+/* detail overlay */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(6,14,26,.62);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 16px}
+.ov.on{display:flex}
+.panel{background:var(--bg);color:var(--ink);border-radius:14px;width:min(920px,100%);overflow:hidden;margin:auto 0}
+.ph{background:var(--navy);color:#fff;padding:28px clamp(20px,4vw,40px);position:relative}
+.ph small{color:#b9cbe4}
+.ph h3{font-size:clamp(24px,3vw,32px);margin-top:6px;padding-right:44px}
+.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid #8aa3c6;background:transparent;color:#fff;font-size:22px}
+.pb{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;padding:clamp(20px,4vw,40px)}
+@media(max-width:720px){.pb{grid-template-columns:minmax(0,1fr)}}
+.pb h4{margin:0 0 10px;font-size:17px}
+.player{aspect-ratio:16/9;border-radius:10px;background:#0d1726;color:#b9cbe4;display:grid;place-items:center;text-align:center;padding:16px;margin-bottom:22px;position:relative;overflow:hidden}
+.player .pl{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0 auto 10px}
+.player .pl::after{content:"";border-left:20px solid var(--navy);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.ls{list-style:none;margin:0;padding:0}
+.ls li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tag{font-size:13px;padding:2px 10px;border-radius:12px;background:var(--soft);color:var(--navy2);white-space:nowrap;align-self:center}
+.tag.s{background:var(--navy);color:#fff}
+.side{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.side .b1{background:var(--navy);color:#fff}
+.side p{margin:0;font-size:14px;color:var(--mute)}
+.who{margin:0 0 22px;padding-left:18px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i>§</i>법무실무 클래스</a>
+    <nav>
+      <a href="#courses">강의</a>
+      <a href="#how">수강 방법</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a class="cta" href="#apply">수강 신청</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kick">기업법무 변호사의 실무 교육</div>
+      <h1>회사에서 바로 쓰는 법 지식,<br>변호사가 사례로 설명합니다</h1>
+      <p>계약 검토부터 인사·노무, 주주총회까지. 실무 담당자가 자주 부딪히는 문제를 짧은 영상 강의로 정리했습니다.</p>
+      <div class="btns">
+        <a class="b1" href="#apply">수강 신청하기</a>
+        <a class="b2" href="#courses">강의 둘러보기</a>
+      </div>
+      <div class="facts">
+        <div><b>8개 분야</b>실무 법무 주제</div>
+        <div><b>무료 샘플</b>강의마다 첫 강 공개</div>
+        <div><b>PC·모바일</b>어디서나 시청</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 640 430" role="img" aria-label="계약서 검토 강의가 재생 중인 강의 플레이어 화면">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3a5f"/><stop offset="1" stop-color="#0d1a2e"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8eef6"/></linearGradient>
+      </defs>
+      <rect x="10" y="10" width="620" height="410" rx="18" fill="#0a1626" stroke="#2a3a52"/>
+      <rect x="28" y="28" width="410" height="262" rx="10" fill="url(#g1)"/>
+      <circle cx="380" cy="70" r="120" fill="#7fb0ff" opacity=".08"/>
+      <g transform="translate(70 54) rotate(-4)">
+        <rect x="8" y="10" width="190" height="236" rx="6" fill="#000" opacity=".25"/>
+        <rect width="190" height="236" rx="6" fill="url(#g2)"/>
+        <text x="20" y="34" font-family="Noto Serif KR,serif" font-size="15" font-weight="700" fill="#10233d">용 역 계 약 서</text>
+        <rect x="20" y="50" width="150" height="5" rx="2" fill="#c5d0de"/>
+        <rect x="20" y="64" width="128" height="5" rx="2" fill="#c5d0de"/>
+        <rect x="14" y="80" width="162" height="34" rx="4" fill="#7fb0ff" opacity=".35"/>
+        <text x="20" y="96" font-family="Noto Sans KR,sans-serif" font-size="10" font-weight="700" fill="#10233d">제7조 손해배상</text>
+        <rect x="20" y="102" width="140" height="4" rx="2" fill="#1d3a5f" opacity=".5"/>
+        <rect x="20" y="126" width="150" height="5" rx="2" fill="#c5d0de"/>
+        <rect x="20" y="140" width="110" height="5" rx="2" fill="#c5d0de"/>
+        <rect x="20" y="154" width="140" height="5" rx="2" fill="#c5d0de"/>
+        <rect x="20" y="176" width="150" height="5" rx="2" fill="#c5d0de"/>
+        <rect x="20" y="190" width="96" height="5" rx="2" fill="#c5d0de"/>
+        <circle cx="160" cy="214" r="15" fill="none" stroke="#c2410c" stroke-width="2"/>
+        <text x="152" y="218" font-family="Noto Serif KR,serif" font-size="10" fill="#c2410c">印</text>
+      </g>
+      <g transform="translate(300 90)">
+        <rect width="118" height="84" rx="8" fill="#ffffff" opacity=".96"/>
+        <text x="12" y="24" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#56616f">오늘의 체크포인트</text>
+        <text x="12" y="46" font-family="Noto Sans KR,sans-serif" font-size="12" font-weight="700" fill="#10233d">✓ 책임 한도</text>
+        <text x="12" y="66" font-family="Noto Sans KR,sans-serif" font-size="12" font-weight="700" fill="#10233d">✓ 간접손해 제외</text>
+      </g>
+      <circle cx="233" cy="159" r="30" fill="#ffffff" opacity=".92"/>
+      <path d="M224 145 L248 159 L224 173 Z" fill="#10233d"/>
+      <rect x="28" y="304" width="410" height="6" rx="3" fill="#2a3a52"/>
+      <rect x="28" y="304" width="156" height="6" rx="3" fill="#7fb0ff"/>
+      <circle cx="184" cy="307" r="8" fill="#ffffff"/>
+      <text x="28" y="340" font-family="Noto Sans KR,sans-serif" font-size="15" font-weight="700" fill="#ffffff">3강 · 손해배상과 책임 제한</text>
+      <text x="28" y="366" font-family="Noto Sans KR,sans-serif" font-size="12" fill="#a9b7c9">계약서 검토, 꼭 봐야 할 조항</text>
+      <rect x="28" y="384" width="96" height="22" rx="11" fill="#1d3a5f"/>
+      <text x="44" y="399" font-family="Noto Sans KR,sans-serif" font-size="11" fill="#d5e0ef">진도율 38%</text>
+      <g font-family="Noto Sans KR,sans-serif" font-size="12">
+        <text x="456" y="46" fill="#a9b7c9">커리큘럼</text>
+        <rect x="452" y="60" width="164" height="50" rx="8" fill="none" stroke="#2a3a52"/>
+        <text x="466" y="90" fill="#d5e0ef">1. 당사자·서명 권한</text>
+        <rect x="452" y="118" width="164" height="50" rx="8" fill="none" stroke="#2a3a52"/>
+        <text x="466" y="148" fill="#d5e0ef">2. 대금·검수 조항</text>
+        <rect x="452" y="176" width="164" height="50" rx="8" fill="#24406b" stroke="#7fb0ff"/>
+        <text x="466" y="206" fill="#ffffff" font-weight="700">3. 손해배상·책임</text>
+        <rect x="452" y="234" width="164" height="50" rx="8" fill="none" stroke="#2a3a52"/>
+        <text x="466" y="264" fill="#d5e0ef">4. 해지와 해지 후 의무</text>
+        <rect x="452" y="292" width="164" height="50" rx="8" fill="none" stroke="#2a3a52"/>
+        <text x="466" y="322" fill="#d5e0ef">5. 분쟁 해결·관할</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="courses">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>분야별 강의</h2>
+        <p>강의를 누르면 커리큘럼과 샘플 강의를 볼 수 있습니다.</p>
+      </div>
+      <div class="tools">
+        <input class="search" id="q" type="search" placeholder="강의 검색" aria-label="강의 검색">
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="분야 선택"></div>
+    <div class="grid" id="list"></div>
+    <div class="note">강의 제목과 구성은 데모용 예시이며, 강사와 촬영 일정이 정해지면 바뀝니다.</div>
+  </div>
+</section>
+
+<section class="band soft" id="how">
+  <div class="wrap">
+    <h2>이렇게 수강합니다</h2>
+    <div class="steps">
+      <div><i>1</i><b>샘플 강의 보기</b><p>강의마다 첫 강을 가입 없이 볼 수 있습니다.</p></div>
+      <div><i>2</i><b>수강 신청</b><p>아래 신청서에 원하는 강의와 연락처를 남깁니다.</p></div>
+      <div><i>3</i><b>안내 메일</b><p>담당자가 확인 후 수강 방법을 메일로 보내 드립니다.</p></div>
+      <div><i>4</i><b>강의 시청</b><p>내 강의실에서 이어보기와 진도율을 확인합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band apply" id="apply">
+  <div class="wrap">
+    <aside>
+      <h2>수강 신청</h2>
+      <p>지금은 결제 없이 신청만 받습니다. 신청 내용을 확인한 뒤 수강 방법을 안내해 드립니다.</p>
+      <ul>
+        <li>회사 단위 단체 수강도 신청할 수 있습니다.</li>
+        <li>개별 사건에 대한 법률상담은 받지 않습니다.</li>
+      </ul>
+    </aside>
+    <form id="form" novalidate>
+      <div class="f"><label for="nm">이름 <em>*</em></label><input id="nm" name="nm" autocomplete="name" required></div>
+      <div class="f"><label for="co">회사명</label><input id="co" name="co" autocomplete="organization"></div>
+      <div class="f"><label for="em">이메일 <em>*</em></label><input id="em" name="em" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="ph">연락처 <em>*</em></label><input id="ph" name="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></div>
+      <div class="f w"><label for="cs">신청 강의 <em>*</em></label><select id="cs" name="cs" required></select></div>
+      <div class="f"><label for="pp">수강 인원</label><select id="pp" name="pp"><option>1명</option><option>2~5명</option><option>6~20명</option><option>21명 이상</option></select></div>
+      <div class="f"><label for="rt">알게 된 경로</label><select id="rt" name="rt"><option>선택 안 함</option><option>지인 소개</option><option>검색</option><option>유튜브</option><option>기타</option></select></div>
+      <div class="f w"><label for="mm">문의 사항</label><textarea id="mm" name="mm" placeholder="수강 일정, 단체 수강 등 궁금한 점을 적어 주세요."></textarea></div>
+      <label class="chk" for="ag" style="grid-column:1/-1"><input id="ag" name="ag" type="checkbox"> <span>수강 안내를 위한 개인정보(이름, 연락처, 이메일) 수집·이용에 동의합니다. <em>*</em></span></label>
+      <div class="err w f" id="err" role="alert"></div>
+      <button class="submit" type="submit">수강 신청하기</button>
+      <div class="done" id="done" hidden></div>
+      <div class="note w f" style="margin:0">데모 페이지라 신청 내용은 저장되거나 전송되지 않습니다.</div>
+    </form>
+  </div>
+</section>
+
+<section class="band soft" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <h2 style="margin-bottom:16px">자주 묻는 질문</h2>
+    <details><summary>결제는 어떻게 하나요?</summary><p>지금은 결제 없이 신청만 받고 있습니다. 결제 방법은 정식 오픈 때 안내합니다.</p></details>
+    <details><summary>수강 기간은 얼마인가요?</summary><p>강의별 수강 기간은 오픈 전에 확정해 강의 상세에 표시합니다.</p></details>
+    <details><summary>회사 직원 여러 명이 함께 들을 수 있나요?</summary><p>네. 신청서에 수강 인원을 선택하시면 단체 수강 방법을 따로 안내해 드립니다.</p></details>
+    <details><summary>우리 회사 사건을 상담받을 수 있나요?</summary><p>강의는 일반적인 법 정보와 실무 교육입니다. 개별 사건에 대한 법률상담이나 자문은 제공하지 않습니다.</p></details>
+    <details><summary>법이 바뀌면 강의도 바뀌나요?</summary><p>강의마다 촬영일과 기준 법령일을 표시하고, 관련 법이 바뀌면 강의를 갱신합니다.</p></details>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:36px">
+  <div class="wrap">
+    <p style="color:#fff;font-family:'Noto Serif KR',serif;font-size:18px;margin-bottom:10px">§ 법무실무 클래스 (가칭)</p>
+    <p>강의는 일반적인 법 정보와 실무 교육이며, 개별 사건에 대한 법률자문이 아닙니다.</p>
+    <p>이용약관 · 개인정보처리방침 · 환불 규정 · 사업자 정보는 정식 오픈 때 게시합니다.</p>
+  </div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <div class="panel">
+    <div class="ph">
+      <small id="dc"></small>
+      <h3 id="dt"></h3>
+      <button class="x" id="dx" aria-label="닫기">×</button>
+    </div>
+    <div class="pb">
+      <div>
+        <div class="player"><div><div class="pl"></div>샘플 강의 (유튜브 영상이 이 자리에 재생됩니다)</div></div>
+        <h4>이런 분께 필요합니다</h4>
+        <ul class="who" id="dw"></ul>
+        <h4>커리큘럼</h4>
+        <ul class="ls" id="dl"></ul>
+      </div>
+      <div class="side">
+        <div style="font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700">수강 신청 접수 중</div>
+        <p id="dn"></p>
+        <p>강사: 기업법무 변호사<br>PC·모바일 시청<br>결제 없이 신청만 받습니다</p>
+        <button class="b1" id="dgo">이 강의 신청하기</button>
+        <p>이 강의는 개별 사건에 대한 법률자문이 아닙니다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const C=[
+ {id:'contract',cat:'계약',t:'계약서 검토, 꼭 봐야 할 조항',c:'#1d3a5f',g:'約',
+  w:['계약서를 직접 검토해야 하는 사업 담당자','법무팀 없이 거래를 진행하는 대표·관리자'],
+  l:['계약 당사자와 서명 권한 확인','대금·납품·검수 조항','손해배상과 책임 제한','해지 사유와 해지 후 의무','분쟁 해결과 관할']},
+ {id:'labor',cat:'인사·노무',t:'근로계약과 취업규칙 실무',c:'#24406b',g:'勞',
+  w:['채용·퇴사 업무를 맡은 인사 담당자','취업규칙을 처음 정비하는 회사'],
+  l:['근로계약서 필수 기재 사항','근로시간과 연장근로','취업규칙 작성과 변경 절차','징계와 해고의 절차','퇴직 처리와 분쟁 예방']},
+ {id:'board',cat:'주주총회·이사회',t:'주주총회·이사회 운영 절차',c:'#16304f',g:'會',
+  w:['정기 주주총회를 준비하는 경영지원 담당자','이사회 의사록을 관리하는 실무자'],
+  l:['주주총회 소집 절차와 일정','결의 요건과 의결권','이사회 결의가 필요한 사항','의사록 작성과 등기','자주 생기는 하자와 대응']},
+ {id:'invest',cat:'투자·M&A',t:'투자계약서 읽는 법',c:'#2b3f66',g:'投',
+  w:['투자 유치를 앞둔 스타트업 대표','투자 실무를 처음 맡은 재무 담당자'],
+  l:['투자 구조와 주요 용어','진술과 보장 조항','우선주와 상환·전환 조건','주주간계약의 핵심 조항','실사 대응 준비']},
+ {id:'privacy',cat:'개인정보',t:'개인정보 처리 위탁과 동의',c:'#1f3550',g:'情',
+  w:['고객 정보를 다루는 서비스 운영자','개인정보 보호 업무 담당자'],
+  l:['수집·이용 동의의 기준','처리 위탁과 제3자 제공의 차이','개인정보처리방침 작성','유출 사고 때 해야 할 일','점검 체크리스트']},
+ {id:'fair',cat:'공정거래',t:'하도급·대리점 거래의 주의점',c:'#283b5c',g:'公',
+  w:['협력사와 거래하는 구매·영업 담당자','대리점 계약을 관리하는 실무자'],
+  l:['하도급법이 적용되는 거래','서면 발급과 대금 지급 기한','부당한 단가 인하와 감액','대리점법상 금지 행위','공정위 조사 대응 기초']},
+ {id:'ip',cat:'지식재산',t:'상표·저작권 실무 기초',c:'#1a2f4a',g:'權',
+  w:['브랜드를 새로 만드는 마케팅 담당자','콘텐츠를 외주로 제작하는 회사'],
+  l:['상표 출원 전 확인할 것','외주 제작물의 저작권 귀속','이미지·폰트 사용 권한','침해 경고를 받았을 때','직무발명 보상 기초']},
+ {id:'credit',cat:'채권 회수',t:'못 받은 대금, 단계별 회수 방법',c:'#223654',g:'債',
+  w:['미수금을 관리하는 재무·영업 담당자','거래처 부도에 대비하려는 회사'],
+  l:['채권 확인과 증거 정리','내용증명 보내기','지급명령과 소송','가압류와 강제집행','소멸시효 관리']}
+];
+const cats=['전체',...C.map(x=>x.cat)];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let cur='전체';
+
+function chips(){
+  $('chips').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+}
+function list(){
+  const q=$('q').value.trim();
+  const r=C.filter(x=>(cur==='전체'||x.cat===cur)&&(!q||(x.t+x.cat+x.l.join(' ')).includes(q)));
+  $('list').innerHTML=r.length?r.map(x=>`<button type="button" class="card" data-id="${x.id}">
+    <div class="art" style="background:${x.c}"><em>${x.g}</em><span>${esc(x.cat)}</span></div>
+    <div class="body"><strong>${esc(x.t)}</strong><small>기업법무 변호사 · ${x.l.length}강 · 1강 무료 샘플</small><span class="more">커리큘럼 보기 →</span></div>
+  </button>`).join(''):'<div class="empty">찾는 강의가 없습니다. 다른 검색어나 분야를 골라 보세요.</div>';
+}
+function sel(){
+  $('cs').innerHTML='<option value="">강의를 선택하세요</option>'+C.map(x=>`<option value="${x.id}">[${esc(x.cat)}] ${esc(x.t)}</option>`).join('');
+}
+let last=null;
+function open(id){
+  const x=C.find(c=>c.id===id);if(!x)return;
+  last=document.activeElement;
+  $('dc').textContent=x.cat;$('dt').textContent=x.t;
+  $('dn').textContent=`총 ${x.l.length}강 · 1강은 무료 샘플`;
+  $('dw').innerHTML=x.w.map(w=>`<li>${esc(w)}</li>`).join('');
+  $('dl').innerHTML=x.l.map((l,i)=>`<li><span>${i+1}. ${esc(l)}</span><span class="tag${i?'':' s'}">${i?'수강생 전용':'무료 샘플'}</span></li>`).join('');
+  $('dgo').dataset.id=x.id;
+  $('ov').classList.add('on');document.body.style.overflow='hidden';$('dx').focus();
+}
+function close(){$('ov').classList.remove('on');document.body.style.overflow='';last&&last.focus&&last.focus();}
+
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;chips();list();});
+$('q').addEventListener('input',list);
+$('list').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(b.dataset.id);});
+$('dx').addEventListener('click',close);
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))close();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))close();});
+$('dgo').addEventListener('click',()=>{const id=$('dgo').dataset.id;close();$('cs').value=id;$('apply').scrollIntoView();$('nm').focus({preventScroll:true});});
+
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=$('form');const v=k=>$(k).value.trim();
+  const miss=[];
+  if(!v('nm'))miss.push('이름');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('em')))miss.push('이메일');
+  if(v('ph').replace(/\D/g,'').length<9)miss.push('연락처');
+  if(!v('cs'))miss.push('신청 강의');
+  if(!$('ag').checked)miss.push('개인정보 동의');
+  if(miss.length){$('err').textContent=`${miss.join(', ')} 항목을 확인해 주세요.`;return;}
+  $('err').textContent='';
+  const x=C.find(c=>c.id===v('cs'));
+  const d=$('done');
+  d.innerHTML=`<h3>신청이 접수된 화면입니다</h3><p>${esc(v('nm'))}님, 「${esc(x.t)}」 수강 신청을 받았습니다. 정식 사이트에서는 ${esc(v('em'))}로 수강 안내 메일이 발송됩니다.</p>`;
+  d.hidden=false;
+  f.reset();
+});
+
+chips();list();sel();
+addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(x=>({분야:x.cat,강의:x.t,커리큘럼:x.l.join(' / ')}))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
