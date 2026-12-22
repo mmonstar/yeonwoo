@@ -63,10 +63,12 @@ nav .cta:hover{background:#3a3f48}
   linear-gradient(180deg,#1b2b25 0%,#17241f 100%)}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.1)}
 .hero .stage{position:relative;max-width:1160px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:24px}
-.hero .who{position:absolute;right:-4%;bottom:0;height:min(90%,740px);aspect-ratio:1;z-index:-1;
-  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 62%,transparent 98%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
-.hero .who img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.hero .scene{position:absolute;top:0;right:0;bottom:0;width:min(58%,1000px);z-index:-1;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,#000 70%,rgba(0,0,0,.25) 92%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,#000 70%,rgba(0,0,0,.25) 92%);mask-composite:intersect}
+.hero .scene img{width:100%;height:100%;object-fit:cover;object-position:58% 30%;transform-origin:60% 30%;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.07) translateX(-1.5%)}}
+@media(prefers-reduced-motion:reduce){.hero .scene img{animation:none}}
 .hero .copy{padding-block:clamp(48px,8vh,96px);display:grid;gap:26px;max-width:600px}
 .hero .by{display:flex;align-items:center;gap:14px;margin:0;font-size:15px;color:#b8c6bf}
 .hero .by::before{content:"";width:36px;height:1px;background:var(--orange)}
@@ -75,8 +77,11 @@ nav .cta:hover{background:#3a3f48}
 .hero .btns{display:flex;flex-wrap:wrap;gap:12px}
 .hero .b1{min-height:56px;padding:0 30px}
 .hero .b2{min-height:56px;padding:0 28px}
-.hero .name{position:absolute;right:0;bottom:clamp(28px,6vh,56px);text-align:right;line-height:1.5;font-size:14px;color:#b8c6bf}
-.hero .name b{display:block;font-family:'Noto Serif KR',serif;font-weight:500;font-size:22px;color:#fff;letter-spacing:.04em}
+.hero .play{display:inline-flex;align-items:center;gap:14px;background:none;border:0;color:#fff;padding:0;font-size:15px;text-align:left;line-height:1.5}
+.hero .play i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.5);flex:none}
+.hero .play i::before{content:"";margin-left:4px;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.hero .play small{display:block;color:#b8c6bf;font-size:13px}
+.hero .play:hover i{background:var(--orange);border-color:var(--orange)}
 .toc{position:relative;max-width:1160px;width:100%;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
   border-top:1px solid rgba(255,255,255,.14);padding:18px 0 22px}
 .toc .lbl{font-size:14px;color:#b8c6bf;line-height:1.5}
@@ -90,8 +95,7 @@ nav .cta:hover{background:#3a3f48}
 @media(max-width:860px){
   .hero{min-height:0}
   .hero .stage{grid-template-columns:1fr;padding-top:min(78vw,420px)}
-  .hero .who{right:50%;transform:translateX(50%);top:0;bottom:auto;height:auto;width:min(86vw,440px)}
-  .hero .name{top:calc(min(78vw,420px) - 66px);bottom:auto;right:0;left:0;text-align:center}
+  .hero .scene{left:0;width:auto;bottom:auto;height:min(78vw,420px);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
   .hero .copy{padding-top:28px;padding-bottom:40px}
   .hero .by{display:none}
   .hero::before{background:radial-gradient(90% 45% at 50% 18%,#2f4a40 0%,rgba(23,36,31,0) 70%),#17241f}
@@ -339,15 +343,15 @@ footer .admin:hover{color:#fff;border-color:#fff}
 
 <main>
 <section class="hero" id="top" aria-labelledby="heroT">
+  <div class="scene"><img src="assets/hero-justice.jpg" alt="" width="1536" height="1024" fetchpriority="high"></div>
   <div class="stage">
     <div class="copy">
       <p class="by">연우 법률사무소 황영일 변호사의 기업법무 영상 강의</p>
       <h1 id="heroT">법은 현장에서<br>써야 남습니다.</h1>
       <p class="sub">조문은 검색하면 나옵니다. 그 조문을 우리 회사 계약서와 의사록에 어떻게 적용할지는 사례로 익혀야 합니다. 기업 사건을 주로 맡는 현직 변호사가 실무 담당자가 매일 부딪히는 문제를 짧은 강의로 설명합니다.</p>
       <div class="btns"><a class="b1" href="#courses">강의 둘러보기</a><a class="b2" href="#apply">수강 신청</a></div>
+      <button class="play" type="button" id="heroPlay"><i aria-hidden="true"></i><span>무료 샘플 강의 보기<small>계약서 검토, 꼭 봐야 할 조항 · 1강</small></span></button>
     </div>
-    <figure class="who" style="margin:0"><img src="assets/hwang-cutout.webp" alt="황영일 변호사" width="900" height="900" fetchpriority="high"></figure>
-    <p class="name"><b>황영일 변호사</b>연우 법률사무소 · 기업법무</p>
   </div>
   <nav class="toc" aria-label="강의 분야">
     <p class="lbl" style="margin:0"><b><span id="stCat">8개 분야</span> · <span id="stLec">40강</span></b>1강 무료 샘플 공개</p>
@@ -840,7 +844,7 @@ $('form').addEventListener('submit',e=>{
 });
 
 window.lpc={open,all:()=>C};
-(function(){const t=$('heroToc');if(!t)return;const draw=()=>{const seen=[];C.forEach(c=>{if(!seen.find(x=>x.cat===c.cat))seen.push(c)});t.innerHTML=seen.slice(0,8).map(c=>`<li><button type="button" data-c="${esc(c.cat)}"><i aria-hidden="true">${esc(c.g||'§')}</i>${esc(c.cat)}</button></li>`).join('')};draw();window.lpc.redrawToc=draw;
+(function(){const t=$('heroToc');if(!t)return;const draw=()=>{const seen=[];C.forEach(c=>{if(!seen.find(x=>x.cat===c.cat))seen.push(c)});t.innerHTML=seen.slice(0,8).map(c=>`<li><button type="button" data-c="${esc(c.cat)}"><i aria-hidden="true">${esc(c.g||'§')}</i>${esc(c.cat)}</button></li>`).join('')};draw();window.lpc.redrawToc=draw;$('heroPlay').addEventListener('click',()=>open('contract'));
 t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;chips();list();document.getElementById('courses').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});})();
 rebuild();
 fetch(`${FILE}?t=${Date.now()}`,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&!live){data=norm(d);rebuild();}}).catch(()=>{});
