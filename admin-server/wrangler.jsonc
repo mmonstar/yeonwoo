@@ -1,0 +1,8 @@
+{
+  "name": "yeonwoo-admin",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "ADMIN", "class_name": "Admin" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Admin"] }]
+}
