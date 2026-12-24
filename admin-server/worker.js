@@ -1,10 +1,11 @@
-// 관리자 비밀번호 서버 (Cloudflare Worker: yeonwoo-admin)
-// GitHub 키를 비밀번호로 암호화해 보관하고, 로그인한 관리자의 저장만 data/lectures.json에 커밋합니다.
-// 비밀번호와 키의 원문은 어디에도 저장하지 않습니다.
+// 강의 목록 서버 (Cloudflare Worker: yeonwoo-admin)
+// 강의 목록을 직접 보관합니다. 누구나 읽을 수 있고, 비밀번호로 로그인한 관리자만 고칠 수 있습니다.
+// 비밀번호는 원문 대신 되돌릴 수 없는 해시로만 저장합니다.
+// 비밀번호를 잊었을 때: 임의의 코드를 만들어 RESET_HASH(코드의 SHA-256, base64)와 RESET_EXP(만료 시각, ms)를
+// 변수로 넣고 https://lecture.yeoksamlegal.com/#reset=코드 를 열면 한 번만 새로 정할 수 있습니다.
 import { DurableObject } from 'cloudflare:workers';
 
 const ORIGIN = 'https://lecture.yeoksamlegal.com';
-const REPO = 'mmonstar/yeonwoo', FILE = 'data/lectures.json', BRANCH = 'main';
 const MIN = 6, HOUR = 3600e3, DAY = 24 * HOUR, SESSION = 30 * DAY;
 const PER_IP = 5, IP_WINDOW = 15 * 60e3;     // 한 곳에서 15분에 5번
 const PER_ALL = 30, ALL_WINDOW = HOUR;       // 전체 1시간에 30번
@@ -18,19 +19,23 @@ const b64 = b => { b = new Uint8Array(b); let o = ''; for (let i = 0; i < b.leng
 const unb64 = s => Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0));
 const rand = n => crypto.getRandomValues(new Uint8Array(n));
 
-async function derive(secret, salt) {
-  const k = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 100000 }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+async function kdf(secret, salt, use, params) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, [use]);
+  const p = { name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 100000 };
+  return use === 'deriveBits' ? crypto.subtle.deriveBits(p, k, 256) : crypto.subtle.deriveKey(p, k, params, false, ['decrypt']);
 }
-async function seal(text, secret) {
-  const salt = rand(16), iv = rand(12);
-  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await derive(secret, salt), enc.encode(text));
-  return { salt: b64(salt), iv: b64(iv), ct: b64(ct) };
+async function hashPw(pw) {
+  const salt = rand(16);
+  return { salt: b64(salt), hash: b64(await kdf(pw, salt, 'deriveBits')) };
 }
-async function unseal(box, secret) {
+const same = (a, b) => { a = unb64(a); b = unb64(b); return a.byteLength === b.byteLength && crypto.subtle.timingSafeEqual(a, b); };
+const checkHash = async (v, pw) => same(v.hash, b64(await kdf(pw, unb64(v.salt), 'deriveBits')));
+// 2026-12-24 이전 방식(비밀번호로 암호화한 GitHub 키)으로 정한 비밀번호가 맞는지 확인합니다.
+async function checkOld(box, pw) {
   try {
-    return dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, await derive(secret, unb64(box.salt)), unb64(box.ct)));
-  } catch { return null; }
+    await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, await kdf(pw, unb64(box.salt), 'deriveKey', { name: 'AES-GCM', length: 256 }), unb64(box.ct));
+    return true;
+  } catch { return false; }
 }
 const sha = async s => b64(await crypto.subtle.digest('SHA-256', enc.encode(s)));
 
@@ -52,22 +57,13 @@ function clean(d) {
 }
 
 export class Admin extends DurableObject {
-  async gh(token, path, method = 'GET', body) {
-    const r = await fetch(`https://api.github.com/repos/${REPO}${path}`, {
-      method, body: body && JSON.stringify(body),
-      headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'User-Agent': 'lecture-admin', ...(body ? { 'Content-Type': 'application/json' } : {}) },
-    });
-    if (r.status === 401) throw new Fail(424, 'GitHub 키가 맞지 않거나 만료되었습니다. 새 키로 비밀번호를 다시 정해 주세요.');
-    return r;
-  }
-
   // 틀린 횟수를 세어 막습니다. 확인하기 전에 먼저 한 번을 세므로 동시에 여러 번 보내도 한도를 넘지 못합니다.
   async attempt(ip) {
     const now = Date.now(), s = this.ctx.storage;
     const load = async (k, w) => { const v = await s.get(k); return v && now - v.t < w ? v : { n: 0, t: now }; };
     const mine = await load(`f:${ip}`, IP_WINDOW), all = await load('f:*', ALL_WINDOW);
     if (mine.n >= PER_IP) throw new Fail(429, '여러 번 틀려서 잠시 잠겼습니다. 15분 뒤 다시 시도해 주세요.');
-    if (all.n >= PER_ALL) throw new Fail(429, '로그인 시도가 너무 많아 잠시 잠겼습니다. 1시간 뒤 다시 시도하거나 GitHub 키로 비밀번호를 다시 정해 주세요.');
+    if (all.n >= PER_ALL) throw new Fail(429, '로그인 시도가 너무 많아 잠시 잠겼습니다. 1시간 뒤 다시 시도하거나 비밀번호를 재설정해 주세요.');
     mine.n++; all.n++;
     await s.put({ [`f:${ip}`]: mine, 'f:*': all });
   }
@@ -77,69 +73,64 @@ export class Admin extends DurableObject {
     if (all) { all.n = Math.max(0, all.n - 1); await s.put('f:*', all); }
   }
   async unlock(pw, ip) {
-    const box = await this.ctx.storage.get('box');
-    if (!box) throw new Fail(409, '아직 비밀번호를 정하지 않았습니다. 아래에서 먼저 정해 주세요.');
+    const s = this.ctx.storage, now = await s.get('pw'), box = now ? null : await s.get('box');
+    if (!now && !box) throw new Fail(409, '아직 비밀번호를 정하지 않았습니다.');
     await this.attempt(ip);
-    const token = await unseal(box, str(pw, 200));
-    if (token === null) throw new Fail(403, '비밀번호가 맞지 않습니다.');
+    str(pw, 200);
+    if (!(now ? await checkHash(now, pw) : await checkOld(box, pw))) throw new Fail(403, '비밀번호가 맞지 않습니다.');
+    if (box) { await s.put('pw', await hashPw(pw)); await s.delete('box'); }   // 새 방식으로 옮기고 보관하던 키는 지웁니다.
     await this.passed(ip);
-    return token;
   }
-  async open(token) {
+  async open() {
     const s = this.ctx.storage, now = Date.now();
     for (const [k, v] of await s.list({ prefix: 's:' })) if (v.exp < now) await s.delete(k);
     for (const [k, v] of await s.list({ prefix: 'f:' })) if (now - v.t > ALL_WINDOW) await s.delete(k);
     const id = b64(rand(32));
-    await s.put(`s:${await sha(id)}`, { box: await seal(token, id), exp: now + SESSION });
+    await s.put(`s:${await sha(id)}`, { exp: now + SESSION });
     return id;
   }
-  async token(session) {
-    const v = await this.ctx.storage.get(`s:${await sha(str(session, 100))}`);
-    const t = v && v.exp > Date.now() ? await unseal(v.box, session) : null;
-    if (!t) throw new Fail(401, '다시 로그인해 주세요.');
-    return t;
+  async signedIn(session) {
+    const k = `s:${await sha(str(session, 100))}`, v = await this.ctx.storage.get(k);
+    if (!v || v.exp < Date.now()) throw new Fail(401, '다시 로그인해 주세요.');
+    if (v.box) await this.ctx.storage.put(k, { exp: v.exp });   // 이전 방식에서 함께 보관하던 키를 지웁니다.
   }
-  async save(token, pw) {
-    const s = this.ctx.storage, box = await seal(token, pw);
+  async setPw(pw) {
+    const s = this.ctx.storage, v = await hashPw(pw);
     const old = [...(await s.list({ prefix: 's:' })).keys()];   // 비밀번호가 바뀌면 다른 기기는 모두 로그아웃
     for (const k of old) await s.delete(k);
-    await s.put('box', box);
-    return this.open(token);
+    await s.put('pw', v);
+    await s.delete('box');
+    return this.open();
   }
+  async lectures() { return (await this.ctx.storage.get('lectures')) || { data: null, rev: 0 }; }
 
   async run(b, ip) {
+    const s = this.ctx.storage;
     switch (b.action) {
-      case 'setup': {   // 저장소에 쓸 수 있는 GitHub 키를 가진 사람만 비밀번호를 정할 수 있습니다.
-        const pw = checkPw(b.password), key = str(b.key, 300).trim();
-        if (!/^[\w-]{20,}$/.test(key)) throw new Fail(400, 'GitHub 키를 확인해 주세요.');
-        const r = await this.gh(key, '/git/blobs', 'POST', { content: 'ok' });
-        if (!r.ok) throw new Fail(400, '이 키에는 저장 권한이 없습니다. yeonwoo 저장소의 Contents를 Read and write로 만들어 주세요.');
-        await this.ctx.storage.delete('f:*');
-        await this.ctx.storage.delete(`f:${ip}`);
-        return { session: await this.save(key, pw) };
-      }
-      case 'login': return { session: await this.open(await this.unlock(b.password, ip)) };
+      case 'login': await this.unlock(b.password, ip); return { session: await this.open() };
       case 'change': {
         const next = checkPw(b.next);
-        return { session: await this.save(await this.unlock(b.password, ip), next) };
+        await this.unlock(b.password, ip);
+        return { session: await this.setPw(next) };
       }
-      case 'logout': await this.ctx.storage.delete(`s:${await sha(str(b.session, 100))}`); return {};
-      case 'read': {
-        const r = await this.gh(await this.token(b.session), `/contents/${FILE}?ref=${BRANCH}`);
-        if (r.status === 404) return { data: null };
-        if (!r.ok) throw new Fail(502, `데이터를 읽지 못했습니다. (${r.status})`);
-        const j = await r.json();
-        return { data: JSON.parse(dec.decode(unb64(j.content))), sha: j.sha };
+      case 'reset': {
+        const pw = checkPw(b.password), code = await sha(str(b.code, 100)), { RESET_HASH: h, RESET_EXP: exp } = this.env;
+        if (!h || !same(code, h) || Date.now() > Number(exp) || (await s.get('used')) === h) throw new Fail(403, '재설정 링크가 만료되었거나 이미 쓴 링크입니다.');
+        await s.put('used', h);
+        await s.delete(['f:*', `f:${ip}`]);
+        return { session: await this.setPw(pw) };
       }
+      case 'logout': await s.delete(`s:${await sha(str(b.session, 100))}`); return {};
+      case 'read': await this.signedIn(b.session); return this.lectures();
       case 'write': {
-        const token = await this.token(b.session), data = clean(b.data);
-        const r = await this.gh(token, `/contents/${FILE}`, 'PUT', {
-          message: str(b.message, 400), branch: BRANCH, sha: b.sha === undefined ? undefined : str(b.sha, 64),
-          content: b64(enc.encode(JSON.stringify(data, null, 2) + '\n')),
+        await this.signedIn(b.session);
+        const data = clean(b.data);
+        return s.transaction(async () => {
+          const { rev } = await this.lectures();
+          if (b.rev !== rev) return { conflict: true };
+          await s.put('lectures', { data, rev: rev + 1 });
+          return { ok: true };
         });
-        if (r.status === 409 || r.status === 422) return { conflict: true };
-        if (!r.ok) throw new Fail(502, `저장하지 못했습니다. (${r.status})`);
-        return { ok: true };
       }
     }
     throw new Fail(400, '알 수 없는 요청입니다.');
@@ -158,6 +149,8 @@ export default {
   async fetch(req, env) {
     const h = { 'Access-Control-Allow-Origin': ORIGIN, Vary: 'Origin', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
     const reply = (status, body) => Response.json(body, { status, headers: h });
+    const admin = env.ADMIN.get(env.ADMIN.idFromName('admin'));
+    if (req.method === 'GET') return reply(200, (await admin.lectures()).data);
     if (req.headers.get('Origin') !== ORIGIN) return reply(403, { error: '강의 사이트에서만 쓸 수 있습니다.' });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...h, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' } });
     if (req.method !== 'POST') return reply(405, { error: '알 수 없는 요청입니다.' });
@@ -165,7 +158,7 @@ export default {
     if (text.length > 1e6) return reply(413, { error: '저장할 내용이 너무 큽니다.' });
     let b; try { b = JSON.parse(text); } catch { }
     if (!b || typeof b !== 'object') return reply(400, { error: '입력한 내용을 확인해 주세요.' });
-    const [status, body] = await env.ADMIN.get(env.ADMIN.idFromName('admin')).handle(b, req.headers.get('CF-Connecting-IP') || '-');
+    const [status, body] = await admin.handle(b, req.headers.get('CF-Connecting-IP') || '-');
     return reply(status, body);
   },
 };
