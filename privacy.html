@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 | 법무실무 클래스</title>
+<meta name="description" content="법률사무소 역삼이 운영하는 법무실무 클래스의 개인정보처리방침입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#0a1320);--ink:light-dark(#141c27,#e8edf4);--mute:light-dark(#5a6573,#a3b1c2);
+--navy:#0e1d33;--navy3:#14294a;--navy2:light-dark(#1b365c,#8fb6ec);
+--paper:light-dark(#f7f5f0,#0f1a2a);--line:light-dark(#e2e0da,#22344d);--line2:light-dark(#ece9e2,#1b2b41);
+--gold:#c9a86a;--goldt:light-dark(#8a6630,#d8bb82);--card:light-dark(#ffffff,#0e1928);
+--green:var(--navy);--green2:var(--navy3);--green3:var(--navy2);--orange:var(--gold);--orange2:var(--goldt);--beige:var(--paper);--slate:var(--navy3);
+--shadow:0 1px 2px rgba(14,29,51,.06),0 8px 24px rgba(14,29,51,.06)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.3;margin:0}
+h1,h2,.serif{font-family:'Noto Serif KR',serif;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,36px)}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,18px)}
+.wrap{max-width:1200px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--goldt);margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.lead{color:var(--mute);font-size:17px;margin:12px 0 0;max-width:40em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* top bar + header */
+.util{background:#091627;color:#9fb0c8;font-size:13px;padding:7px max(5vw,18px)}
+.util .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px}
+.util a{color:#d8c39a}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--navy) 96%,transparent);backdrop-filter:saturate(1.4) blur(8px);color:#fff;border-bottom:1px solid rgba(201,168,106,.22)}
+header .wrap{box-sizing:content-box;display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding:14px max(5vw,18px)}
+.logo{display:flex;align-items:center;gap:12px;font-family:'Noto Serif KR',serif;font-size:19px;font-weight:700;white-space:nowrap}
+.logo i{display:inline-grid;place-items:center;width:36px;height:36px;border:1px solid var(--gold);color:var(--gold);font-style:normal;font-size:17px}
+.logo small{display:block;font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:500;letter-spacing:.18em;color:#8fa2bd;line-height:1.2}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:15px;align-items:center}
+nav a{padding:10px 0;color:#cdd8e8;position:relative}
+nav a:not(.cta):hover{color:#fff}
+nav a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .2s}
+nav a:not(.cta):hover::after{transform:scaleX(1)}
+nav .cta{padding:10px 20px;background:var(--gold);color:var(--navy);font-weight:700;border-radius:2px}
+@media(max-width:820px){nav a:not(.cta){display:none}}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.b1,.b2,.b3{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:2px;font-weight:700;border:0;font-size:16px}
+.b1{background:var(--gold);color:var(--navy)}
+.b1:hover{background:#d6b77c}
+.b2{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.b2:hover{border-color:#fff}
+.b3{background:var(--navy);color:#fff}
+.b3:hover{background:var(--navy3)}
+footer{background:#091627;color:#9fb0c8;font-size:14px;padding:56px max(5vw,18px) 40px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.8fr));gap:32px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.1)}
+@media(max-width:720px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+footer h4{color:#fff;font-size:14px;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a:hover{color:#fff}
+footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:22px;font-size:13px}
+footer .admin{background:none;border:1px solid rgba(255,255,255,.2);color:#9fb0c8;padding:6px 12px;font-size:13px;border-radius:2px}
+footer .admin:hover{color:#fff;border-color:#fff}
+footer .fl{font-family:'Noto Serif KR',serif;font-size:20px;color:#fff;margin-bottom:12px}
+.doc{max-width:820px;margin:0 auto}
+.doc h1{font-size:clamp(30px,4vw,44px)}
+.doc h2{font-size:21px;margin:44px 0 12px}
+.doc p{margin:12px 0}
+.doc .date{color:var(--mute);font-size:15px}
+.doc ul{margin:12px 0;padding-left:20px}.doc li{margin:6px 0}
+.doc td a{text-decoration:underline}
+.tb{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--navy2);font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+thead th{background:var(--paper)}
+tbody th{width:9.5em;font-weight:700}
+@media(max-width:640px){
+thead{display:none}
+tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+tbody th,td{display:block;width:auto;border:0;padding:2px 0}
+td[data-l]::before{content:attr(data-l);display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+}
+</style>
+</head>
+<body>
+<div class="util"><div class="wrap"><span>초급 변호사를 위한 황영일 변호사의 실무 강의 · 정식 오픈 준비 중인 데모 페이지입니다</span><a href="index.html#group">단체 수강 문의 →</a></div></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html#top"><i>§</i><span>법무실무 클래스<small>LEGAL PRACTICE CLASS</small></span></a>
+    <nav aria-label="주 메뉴">
+      <a href="index.html#courses">강의</a>
+      <a href="instructor.html">강사 소개</a>
+      <a href="index.html#group">단체 수강</a>
+      <a href="index.html#faq">자주 묻는 질문</a>
+      <a class="cta" href="index.html#apply">수강 신청</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="band">
+  <div class="doc">
+    <h1>개인정보처리방침</h1>
+    <p class="lead">법률사무소 역삼(이하 “사무소”)은 법무실무 클래스(lecture.yeoksamlegal.com)를 운영하면서 이용자의 개인정보를 다음과 같이 처리합니다.</p>
+    <p class="date">시행일: 2026년 12월 25일</p>
+
+    <h2>1. 처리하는 개인정보와 목적, 보유 기간</h2>
+    <div class="tb"><table>
+      <thead><tr><th>구분</th><th>항목</th><th>목적</th><th>보유 기간</th></tr></thead>
+      <tbody>
+        <tr><th>수강 신청</th><td data-l="항목">필수: 이름, 이메일, 연락처, 신청 강의<br>선택: 회사명, 수강 인원, 알게 된 경로, 문의 사항</td><td data-l="목적">수강 신청 확인과 안내, 문의 답변</td><td data-l="보유 기간">신청일부터 1년</td></tr>
+        <tr><th>샘플 강의 조회수</th><td data-l="항목">브라우저에 저장되는 임의의 방문자 번호(서버에는 알아볼 수 없게 바꾼 값만 저장)</td><td data-l="목적">같은 사람이 반복해서 본 조회를 한 번으로 집계</td><td data-l="보유 기간">서버 기록은 최대 2일</td></tr>
+        <tr><th>부정 이용 방지</th><td data-l="항목">접속 IP 주소(신청과 조회수 집계 때는 알아볼 수 없게 바꾼 값만 저장)</td><td data-l="목적">자동 프로그램의 대량 신청과 조회수 조작 방지</td><td data-l="보유 기간">최대 2일</td></tr>
+        <tr><th>관리자 로그인 보호</th><td data-l="항목">관리자 로그인을 시도한 접속 IP 주소</td><td data-l="목적">비밀번호 무단 대입 차단</td><td data-l="보유 기간">로그인에 성공하거나, 1시간이 지난 뒤 관리자 로그인이 이루어질 때 삭제</td></tr>
+      </tbody>
+    </table></div>
+    <p>수강 신청 정보는 신청서에서 동의를 받아 수집합니다. 동의하지 않을 수 있으며, 이 경우 온라인 신청을 할 수 없습니다. 선택 항목은 적지 않아도 신청할 수 있습니다. 문의 사항에는 주민등록번호나 진행 중인 사건의 내용처럼 민감한 정보를 적지 말아 주세요.</p>
+
+    <h2>2. 제3자 제공</h2>
+    <p>사무소는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 이용자가 따로 동의한 경우와 법률에 특별한 규정이 있는 경우는 예외로 합니다.</p>
+
+    <h2>3. 처리 위탁과 국외 이전</h2>
+    <p>신청 정보를 저장하고 사이트를 운영하기 위해 아래 회사의 서비스를 이용하며, 이 과정에서 개인정보가 국외에 보관될 수 있습니다. 개인정보 보호법 제28조의8 제1항 제3호에 따라 그 내용을 공개합니다.</p>
+    <div class="tb"><table>
+      <tbody>
+        <tr><th>이전받는 자</th><td>Cloudflare, Inc. (privacyquestions@cloudflare.com)</td></tr>
+        <tr><th>맡기는 업무</th><td>신청 정보와 조회수 기록의 저장, 서버 운영</td></tr>
+        <tr><th>이전 항목</th><td>위 1번 표의 항목</td></tr>
+        <tr><th>이전 국가</th><td>미국 등 Cloudflare의 데이터센터가 있는 국가</td></tr>
+        <tr><th>시기와 방법</th><td>신청서를 제출하거나 샘플 강의를 재생할 때 암호화된 통신으로 전송</td></tr>
+        <tr><th>보유 기간</th><td>위 1번 표의 보유 기간과 같음</td></tr>
+        <tr><th>거부 방법</th><td>온라인 신청서를 제출하지 않고 아래 연락처로 문의할 수 있습니다. 이 경우 온라인 신청은 이용할 수 없습니다.</td></tr>
+      </tbody>
+    </table></div>
+    <p>사이트 화면은 GitHub, Inc.(미국)의 서비스로 제공하고, 샘플 영상은 YouTube, 글꼴은 Google Fonts(Google LLC, 미국)에서 불러옵니다. 화면을 열거나 영상을 재생하면 접속 IP 주소와 브라우저 정보가 해당 회사에 전달될 수 있으며, 각 회사의 개인정보처리방침이 적용됩니다.</p>
+
+    <h2>4. 파기 절차와 방법</h2>
+    <p>보유 기간이 지난 신청 정보는 하루에 한 번 서버에서 자동으로 삭제합니다. 업무를 위해 내려받은 파일도 보유 기간이 끝나면 복구할 수 없는 방법으로 삭제합니다. 다른 법령에 따라 보존해야 하는 정보는 그 기간 동안 따로 보관합니다.</p>
+
+    <h2>5. 이용자의 권리와 행사 방법</h2>
+    <p>이용자와 법정대리인은 언제든지 개인정보의 열람, 정정, 삭제, 처리 정지를 요구하거나 동의를 철회할 수 있습니다. 아래 8번의 연락처로 전화나 이메일을 주시면 본인 확인을 거쳐 지체 없이 처리합니다. 대리인이 요청할 때는 위임받은 사실을 확인할 수 있는 서류가 필요합니다. 요청을 거절하는 경우 그 이유와 이의를 제기하는 방법을 알려 드립니다.</p>
+
+    <h2>6. 브라우저 저장 정보와 거부 방법</h2>
+    <p>샘플 강의를 30초 이상 재생하거나 끝까지 보면 조회수 집계를 위해 임의의 방문자 번호를 브라우저 저장소에 저장합니다. 이름이나 연락처와 연결하지 않으며, 광고에 쓰지 않습니다. 브라우저 설정에서 사이트 데이터를 삭제하거나 저장을 차단하면 거부할 수 있고, 차단해도 영상은 그대로 볼 수 있습니다.</p>
+
+    <h2>7. 안전성 확보 조치</h2>
+    <ul>
+      <li>신청 정보는 비밀번호로 로그인한 관리자만 볼 수 있고, 계정마다 볼 수 있는 범위를 나눕니다.</li>
+      <li>비밀번호는 원래 값을 알 수 없는 형태로 저장하고, 여러 번 틀리면 로그인을 잠급니다.</li>
+      <li>관리자의 주요 작업을 기록으로 남깁니다.</li>
+      <li>신청 정보는 암호화된 통신으로 주고받습니다.</li>
+    </ul>
+
+    <h2>8. 개인정보 보호 담당과 문의</h2>
+    <p>개인정보에 관한 문의, 불만, 열람 청구는 아래로 연락해 주세요.</p>
+    <div class="tb"><table>
+      <tbody>
+        <tr><th>담당</th><td>법률사무소 역삼 개인정보 보호 담당</td></tr>
+        <tr><th>전화</th><td><a href="tel:025017199">02-501-7199</a></td></tr>
+        <tr><th>이메일</th><td><a href="mailto:hwang@yeoksamlegal.com">hwang@yeoksamlegal.com</a></td></tr>
+        <tr><th>주소</th><td>서울 강남구 논현로 529, KNK(케이엔케이) 빌딩 5층 505호</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>9. 권익 침해 구제 방법</h2>
+    <p>개인정보 침해에 대한 신고나 상담이 필요하면 아래 기관에 문의할 수 있습니다.</p>
+    <ul>
+      <li>개인정보 분쟁조정위원회: 1833-6972, www.kopico.go.kr</li>
+      <li>개인정보 침해신고센터: 118, privacy.kisa.or.kr</li>
+      <li>대검찰청: 1301, www.spo.go.kr</li>
+      <li>경찰청: 182, ecrm.police.go.kr</li>
+    </ul>
+
+    <h2>10. 처리방침의 변경</h2>
+    <p>내용이 바뀌면 시행일과 바뀐 내용을 이 페이지에 알립니다. 이 처리방침은 2026년 12월 25일부터 적용됩니다.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="fl">§ 법무실무 클래스 (가칭)</div>
+        <p style="margin:0;max-width:34em">강의는 일반적인 법 정보와 실무 교육이며, 개별 사건에 대한 법률자문이 아닙니다.</p>
+      </div>
+      <div><h4>강의</h4><ul><li><a href="index.html#courses">강의 보기</a></li><li><a href="index.html#group">단체 수강</a></li><li><a href="index.html#apply">수강 신청</a></li></ul></div>
+      <div><h4>안내</h4><ul><li><a href="instructor.html">강사 소개</a></li><li><a href="index.html#how">수강 방법</a></li><li><a href="index.html#faq">자주 묻는 질문</a></li></ul></div>
+    </div>
+    <div class="bot">
+      <span><a href="privacy.html" style="color:#fff;font-weight:700">개인정보처리방침</a> · 이용약관, 환불 규정, 사업자 정보는 정식 오픈 때 게시합니다.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
