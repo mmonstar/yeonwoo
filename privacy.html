@@ -58,7 +58,7 @@ nav a:not(.cta):hover{color:#fff}
 nav a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .2s}
 nav a:not(.cta):hover::after{transform:scaleX(1)}
 nav .cta{padding:10px 20px;background:var(--gold);color:var(--navy);font-weight:700;border-radius:2px}
-@media(max-width:820px){nav a:not(.cta){display:none}}
+@media(max-width:820px){header .wrap{flex-wrap:wrap;position:relative;padding-bottom:4px}header nav{width:100%;justify-content:space-between;gap:0 12px}header .cta{position:absolute;top:12px;right:max(5vw,18px);padding:8px 16px}}
 
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .b1,.b2,.b3{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:2px;font-weight:700;border:0;font-size:16px}

@@ -12,7 +12,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f5f0,#0a1320);--card:light-dark(#ffffff,#0e1928);--ink:light-dark(#141c27,#e8edf4);--mute:light-dark(#5a6573,#a3b1c2);
 --navy:#0e1d33;--navy3:#14294a;--navy2:light-dark(#1b365c,#8fb6ec);--line:light-dark(#e2e0da,#22344d);
---gold:#c9a86a;--goldt:light-dark(#8a6630,#d8bb82);--bad:light-dark(#b3261e,#ff9d92)}
+--gold:#c9a86a;--goldt:light-dark(#8a6630,#d8bb82);--bad:light-dark(#b3261e,#ff9d92);--edge:light-dark(#858d98,#6f8097)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
@@ -22,8 +22,9 @@ p{margin:0}
 a{color:var(--navy2)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+:focus-visible{outline:3px solid var(--navy2);outline-offset:2px}
 .mute{color:var(--mute)}.small{font-size:14px}
+.side :focus-visible,#gate a:focus-visible,#gate summary:focus-visible,#toast :focus-visible{outline-color:var(--gold)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .logo{display:flex;align-items:center;gap:12px;font:700 18px 'Noto Serif KR',serif;color:#fff}
 .logo i{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--gold);color:var(--gold);font-style:normal}
@@ -36,7 +37,7 @@ button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
 .btn.bad{color:var(--bad)}
 .f{display:grid;gap:6px;align-content:start}
 .f label{font-size:14px;font-weight:700}
-.f input,.f select,.f textarea,.pick{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:2px;background:var(--card)}
+.f input,.f select,.f textarea,.pick{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--edge);border-radius:2px;background:var(--card)}
 .f textarea{min-height:96px;resize:vertical}
 .hint{font-size:13px;color:var(--mute)}
 .msg{font-size:14px;min-height:22px}.msg.bad{color:var(--bad)}
@@ -59,6 +60,7 @@ nav a:hover{background:var(--navy3);color:#fff}
 nav a[aria-current]{background:var(--navy3);color:#fff;font-weight:700;box-shadow:inset 3px 0 var(--gold)}
 nav b{background:var(--gold);color:var(--navy);font-size:13px;line-height:22px;min-width:22px;padding:0 7px;border-radius:11px;text-align:center}
 .who{margin-top:auto;padding:0 10px;display:grid;gap:6px;font-size:14px}
+.who .hm{display:none}
 .who a,.who button{color:#d8c39a;background:none;border:0;padding:6px 0;text-align:left;text-decoration:underline;text-underline-offset:3px}
 main{padding:32px clamp(16px,3vw,40px) 120px;width:100%;max-width:1200px}
 .view{display:grid;gap:20px}
@@ -84,6 +86,52 @@ td .btn{min-height:38px;padding:4px 14px;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
 .link{background:none;border:0;padding:4px 0;font-weight:700;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 .link:hover{text-decoration-color:currentColor}
+
+/* 카테고리와 강의, 배너 목록 */
+.board{display:grid;gap:16px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:2px}
+.cath{display:flex;align-items:center;gap:6px 12px;padding:8px 14px 8px 6px;border-bottom:1px solid var(--line)}
+.cath .nm{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;margin-right:auto}
+.rows{list-style:none;margin:0;padding:0;min-height:20px}
+.cat.shut .rows{display:none}.cat.shut .cath{border:0}
+.fold1{min-height:44px;padding:0 8px;border:0;background:none;color:var(--mute);font-size:14px;white-space:nowrap}.fold1::after{content:'';display:inline-block;width:7px;height:7px;margin:0 0 3px 8px;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}.cat:not(.shut) .fold1::after{transform:rotate(225deg);margin-bottom:-1px}
+.rows:empty::before{content:'아직 강의가 없습니다. 강의를 추가하거나 다른 카테고리에서 끌어다 놓으세요.';display:block;padding:20px;color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:auto 112px minmax(0,1fr) auto auto;align-items:center;gap:8px 16px;padding:10px 14px 10px 6px;background:var(--card)}
+.row+.row,.row+.ph,.ph+.row{border-top:1px solid var(--line)}
+.row.off .thumb,.row.off .rt{opacity:.5}
+.rt{display:grid;gap:2px}
+.rt .link{justify-self:start;padding:2px 0;font-size:16px}
+.thumb{position:relative;display:grid;place-items:center;aspect-ratio:16/9;width:100%;background:var(--navy);color:#a9b9cf;font-size:13px;overflow:hidden;border-radius:2px}
+.thumb.none{background:var(--bg);color:var(--mute);border:1px dashed var(--mute)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grip{width:44px;min-height:44px;border:0;background:none;color:var(--mute);display:grid;place-items:center;cursor:grab;touch-action:none;border-radius:2px}
+.grip:hover{color:var(--ink);background:var(--bg)}.grip svg{pointer-events:none}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font-size:14px;white-space:nowrap}
+.sw i{width:44px;height:26px;border:2px solid var(--edge);border-radius:13px;position:relative;transition:background .15s}
+.sw i::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--edge);transition:transform .15s}
+.sw[aria-checked=true] i{background:var(--navy2);border-color:var(--navy2)}.sw[aria-checked=true] i::after{transform:translateX(18px);background:var(--card)}
+.sw span{min-width:2em;text-align:left}
+.ra{display:flex;gap:6px}.ra .btn,.cath .btn{min-height:40px;padding:4px 14px;font-size:14px}
+.dragging,.dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.drag{position:fixed;z-index:20;margin:0;box-shadow:0 14px 40px rgba(5,12,22,.3);outline:2px solid var(--gold);pointer-events:none}
+.ph{background:color-mix(in srgb,var(--gold) 22%,var(--card));list-style:none}
+.catdrag .cat .rows,.catdrag .cat .btn,.catdrag .cat .sw{display:none}.catdrag .cath{border:0}
+#mv{margin:0;padding:6px;border:1px solid var(--line);border-top:3px solid var(--gold);background:var(--card);color:var(--ink);box-shadow:0 14px 40px rgba(5,12,22,.3);inset:auto}
+#mv button{display:block;width:100%;min-width:150px;min-height:44px;padding:0 14px;border:0;background:none;text-align:left}
+#mv label{display:block;padding:8px 14px;border-top:1px solid var(--line);font-size:14px}#mv select{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid var(--edge);background:var(--card)}
+#mv button:hover{background:var(--bg)}#mv p{padding:4px 14px 6px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;margin:0;border:0;display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);padding:6px 8px 6px 18px;background:var(--navy);color:#fff;border-left:3px solid var(--gold);border-radius:2px;box-shadow:0 14px 40px rgba(5,12,22,.4)}
+#toast span{padding:8px 6px 8px 0}#toast button{min-height:44px;padding:0 12px;border:0;background:none;color:#e6cd98;font-weight:700;white-space:nowrap}
+#toast.bad{border-color:#ff9d92}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.vid{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:center}
+.st{min-height:44px;padding:4px 8px;border:1px solid var(--edge);border-radius:2px;background:var(--card);font-size:14px}
+.st.new{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.foot{position:sticky;bottom:0;margin:0 -24px -24px;padding:8px 24px 18px;background:var(--card);border-top:1px solid var(--line);z-index:1}
+.more summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
+.more[open] summary{margin-bottom:8px}
 
 /* 조회수 막대 */
 .chart{position:relative;padding-top:26px}
@@ -116,13 +164,22 @@ dl.info{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 2
 
 @media(max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
+  html{scroll-padding-bottom:80px}
   #app{display:block}
-  .side{position:static;height:auto;padding:14px 16px 0;gap:10px;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .side{position:static;height:auto;padding:10px 16px;gap:10px;flex-direction:row;align-items:center}
   .side .logo{padding:0;font-size:16px}
-  .who{margin:0 0 0 auto;padding:0;display:flex;gap:14px}.who span{display:none}
-  nav{order:3;display:flex;overflow-x:auto;width:calc(100% + 32px);margin:0 -16px;padding:0 16px}
-  nav a{padding:0 10px;flex:none;gap:5px}nav a[aria-current]{box-shadow:inset 0 -3px var(--gold)}
-  main{padding-top:22px}
+  .who{margin:0 0 0 auto;padding:0;display:flex;gap:16px}.who span{display:none}.who a,.who button{padding:10px 0}
+  nav{position:fixed;z-index:6;left:0;right:0;bottom:0;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:var(--navy);padding-bottom:env(safe-area-inset-bottom)}
+  nav a{position:relative;justify-content:center;padding:0;min-height:54px;font-size:14px}nav a[aria-current]{box-shadow:inset 0 3px var(--gold)}
+  nav b{position:absolute;top:3px;right:3px;line-height:18px;min-width:18px;padding:0 5px;font-size:12px}
+  .long,.mbn{display:none}.who .hm{display:inline}
+  main{padding:20px 16px 150px}
+  #toast{bottom:calc(64px + env(safe-area-inset-bottom));width:calc(100% - 24px)}#toast span{margin-right:auto}
+  .cath{flex-wrap:wrap;gap:0 8px}.cath .nm{flex:1 1 60%}.cath .sw{margin-left:52px;margin-right:auto}.cath .fold1{padding-left:0}
+  [data-del]:not(.keep){display:none}
+  .row{grid-template-columns:auto 96px minmax(0,1fr);gap:4px 10px;padding-right:12px}
+  .row .sw{grid-column:2}.row .ra{justify-self:end}
+  .vid{grid-template-columns:112px minmax(0,1fr)}
   .box{padding:16px}.tiles{gap:10px}.tiles>*{padding:14px}.tiles b{font-size:24px}
   .grid{grid-template-columns:minmax(0,1fr)}
   /* 표는 한 줄씩 카드로 */
@@ -131,8 +188,8 @@ dl.info{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 2
   table.fold td{padding:0;border:0;text-align:left}
   table.fold td.first{width:100%}
   table.fold td[data-l]::before{content:attr(data-l) ' ';color:var(--mute);font-size:13px}
-  .mbn{right:12px;bottom:12px;padding:8px 14px 8px 8px;gap:8px;font-size:14px}.mbn svg{width:32px;height:32px}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -158,13 +215,14 @@ dl.info{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 2
   <div class="side">
     <div class="logo"><i>§</i>강의 어드민</div>
     <nav aria-label="관리자 메뉴">
-      <a href="#home">대시보드</a>
-      <a href="#courses">강의·영상</a>
+      <a href="#home">홈</a>
+      <a href="#banners"><span><span class="long">첫 화면 </span>배너</span></a>
+      <a href="#courses"><span>강의<span class="long">·카테고리</span></span></a>
+      <a href="#apps"><span>신청<span class="long">·문의</span></span><b id="badge" hidden></b></a>
       <a href="#views">조회수</a>
-      <a href="#apps"><span>신청·문의</span><b id="badge" hidden></b></a>
       <a href="#settings">설정</a>
     </nav>
-    <div class="who"><span id="me"></span><a href="../" target="_blank" rel="noopener">사이트 보기</a><button type="button" id="out">로그아웃</button></div>
+    <div class="who"><span id="me"></span><button type="button" class="hm" id="mOpen2">매뉴얼</button><a href="../" target="_blank" rel="noopener">사이트 보기</a><button type="button" id="out">로그아웃</button></div>
   </div>
   <main id="main" tabindex="-1"></main>
 </div>
@@ -175,6 +233,9 @@ dl.info{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 2
 </button>
 
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<div id="mv" popover aria-label="순서 옮기기"><p class="hint">순서 옮기기</p><button type="button" data-go="top">맨 위로</button><button type="button" data-go="up">위로 한 칸</button><button type="button" data-go="down">아래로 한 칸</button><button type="button" data-go="end">맨 아래로</button><label id="mvc">다른 카테고리로<select id="mvs"></select></label></div>
+<div id="toast" role="status" hidden></div>
+<div id="say" class="vh" aria-live="assertive"></div>
 
 <dialog id="man" aria-labelledby="m_h"><div class="in">
   <div class="top" style="margin-bottom:12px"><h2 id="m_h">어드민 매뉴얼</h2><button class="btn" type="button" data-close>닫기</button></div>
@@ -189,39 +250,49 @@ dl.info{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 2
     <p class="warn"><b>비공개</b>로 올리면 사이트에서 재생되지 않습니다. <b>일부 공개</b>는 주소를 아는 사람은 누구나 볼 수 있으니, 공개해도 되는 샘플 영상만 넣어 주세요.</p>
     <p>15분이 넘는 영상은 <a href="https://www.youtube.com/verify" target="_blank" rel="noopener">유튜브 전화번호 인증</a>을 한 번 해야 올릴 수 있습니다.</p>
   </details>
-  <details><summary>2. 강의에 영상 넣기, 강의 고치기</summary>
+  <details><summary>2. 강의 영상 등록하기</summary>
     <ol>
-      <li><b>강의·영상</b> 메뉴에서 강의 이름을 누릅니다.</li>
-      <li>강의명, 커리큘럼, 유튜브 주소를 고치고 <b>저장</b>을 누릅니다. 사이트에 바로 반영됩니다.</li>
+      <li><b>강의·카테고리</b> 메뉴에서 넣을 카테고리의 <b>강의 추가</b>를 누릅니다.</li>
+      <li>복사한 유튜브 주소를 붙여 넣습니다. 강의명이 비어 있으면 유튜브 제목이 들어갑니다.</li>
+      <li>강의명을 확인하고 <b>저장</b>을 누릅니다. 사이트에 바로 반영됩니다.</li>
     </ol>
-    <p>영상은 강의마다 하나씩, 1강 무료 샘플로 재생됩니다. 커리큘럼은 한 줄에 한 강씩 적습니다.</p>
+    <p>영상은 나중에 넣어도 됩니다. 커리큘럼과 수강 대상은 <b>강의 소개 더 적기</b>에서 적습니다.</p>
   </details>
-  <details><summary>3. 새 강의 등록, 숨기기, 삭제</summary>
+  <details><summary>3. 순서 바꾸기, 고치기, 숨기기, 삭제</summary>
     <ul>
-      <li><b>새 강의 등록</b>을 누르고 분야, 강의명, 커리큘럼을 적습니다. 영상은 나중에 넣어도 됩니다.</li>
-      <li><b>사이트에서 숨기기</b>를 켜면 방문자에게 보이지 않습니다. 언제든 다시 켤 수 있습니다.</li>
-      <li>새로 등록한 강의는 삭제할 수 있고, 처음부터 있던 기본 강의 8개는 숨기기만 됩니다.</li>
+      <li>왼쪽의 <b>점 6개</b>를 잡고 끌면 순서가 바뀝니다. 강의는 다른 카테고리로도 옮길 수 있습니다.</li>
+      <li>끌기 어려우면 점 6개를 한 번 누르세요. 위아래로 옮기거나 다른 카테고리로 보내는 버튼이 나옵니다.</li>
+      <li><b>공개</b>를 끄면 방문자에게 보이지 않습니다. 언제든 다시 켤 수 있습니다.</li>
+      <li>카테고리는 <b>카테고리 추가</b>로 만듭니다. <b>수정</b>에서 이름과 사이트에 보이는 질문, 짧은 글을 고칩니다.</li>
+      <li>잘못 바꿨을 때는 화면 아래에 나오는 <b>되돌리기</b>를 바로 누르세요. 삭제한 항목은 목록 맨 아래 <b>최근 삭제한 항목</b>에서 30일 동안 되살릴 수 있습니다.</li>
     </ul>
   </details>
-  <details><summary>4. 조회수 보는 법</summary>
-    <p>사이트에서 샘플 영상을 30초 이상 재생하면 1회로 셉니다. 30초보다 짧은 영상은 끝까지 보면 1회입니다. 같은 사람이 30분 안에 다시 보면 더하지 않습니다. 유튜브에 표시되는 조회수와는 다를 수 있습니다.</p>
-  </details>
-  <details><summary>5. 수강 신청 처리하기</summary>
+  <details><summary>4. 첫 화면 배너 영상</summary>
     <ol>
-      <li><b>신청·문의</b> 메뉴에서 이름을 누르면 연락처와 문의 내용이 나옵니다.</li>
-      <li>연락한 뒤 상태를 <b>연락함</b>이나 <b>완료</b>로 바꾸고, 필요하면 메모를 남깁니다.</li>
+      <li><b>첫 화면 배너</b> 메뉴에서 <b>배너 영상 추가</b>를 누릅니다.</li>
+      <li>유튜브 주소와 제목을 넣고 저장합니다. 연결할 강의를 고르면 배너에 그 강의로 가는 버튼이 생깁니다.</li>
+    </ol>
+    <p>배너는 소리 없이 자동 재생되고, 여러 개면 위에서부터 차례로 나옵니다. 30초 안팎의 짧은 영상이 좋습니다. 공개한 배너가 없으면 기본 그림이 나옵니다.</p>
+  </details>
+  <details><summary>5. 조회수 보는 법</summary>
+    <p>사이트에서 강의 영상을 30초 이상 재생하면 1회로 셉니다. 30초보다 짧은 영상은 끝까지 보면 1회입니다. 같은 사람이 30분 안에 다시 보면 더하지 않습니다. 배너 영상은 세지 않습니다. 유튜브에 표시되는 조회수와는 다를 수 있습니다.</p>
+  </details>
+  <details><summary>6. 수강 신청 처리하기</summary>
+    <ol>
+      <li><b>신청·문의</b> 메뉴에서 이름을 누르면 연락처와 문의 내용이 나옵니다. <b>메일 쓰기</b>를 누르면 받는 사람과 인사말이 채워진 메일이 열립니다.</li>
+      <li>연락한 뒤 목록에서 상태를 <b>연락함</b>이나 <b>완료</b>로 바꿉니다. 메모는 이름을 눌러 남깁니다.</li>
     </ol>
     <p>새 신청이 와도 메일 알림은 가지 않으니 자주 확인해 주세요. 신청은 1년이 지나면 자동으로 삭제됩니다.</p>
     <p class="warn">엑셀 파일에는 신청자의 개인정보가 들어 있습니다. 다 쓴 뒤에는 컴퓨터에서 지워 주세요.</p>
   </details>
-  <details><summary>6. 계정과 비밀번호</summary>
+  <details><summary>7. 계정과 비밀번호</summary>
     <p>로그인은 이 브라우저에서 7일 동안 유지됩니다. 여럿이 쓰는 컴퓨터라면 끝나고 <b>로그아웃</b>을 눌러 주세요.</p>
-    <p>대표는 <b>설정</b>에서 직원용 운영자 계정을 만들 수 있습니다. 운영자는 강의, 조회수, 신청만 다룰 수 있습니다.</p>
+    <p>함께 일할 사람이 생기면 대표가 <b>설정</b>에서 직원용 운영자 계정을 만들 수 있습니다. 운영자는 배너, 강의, 조회수, 신청만 다룰 수 있습니다.</p>
   </details>
-  <details><summary>7. 잘 안 될 때</summary>
+  <details><summary>8. 잘 안 될 때</summary>
     <dl>
       <dt>영상 자리에 ‘재생할 수 없음’이 나와요</dt><dd>유튜브에서 공개 상태가 <b>비공개</b>인지 확인하고 <b>일부 공개</b>로 바꿔 주세요.</dd>
-      <dt>저장했는데 사이트에 안 보여요</dt><dd>사이트를 새로고침해 보세요. 강의가 숨김 상태인지도 확인하세요.</dd>
+      <dt>저장했는데 사이트에 안 보여요</dt><dd>사이트를 새로고침해 보세요. 강의나 그 카테고리가 숨김 상태인지도 확인하세요.</dd>
       <dt>여러 번 틀려서 잠겼다고 나와요</dt><dd>비밀번호를 5번 틀리면 잠깁니다. 15분 뒤 다시 시도하세요.</dd>
       <dt>‘서버에 연결하지 못했습니다’가 나와요</dt><dd>인터넷 연결을 확인하고, 주소가 https://lecture.yeoksamlegal.com 으로 시작하는지 확인하세요.</dd>
     </dl>
@@ -231,7 +302,7 @@ dl.info{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 2
 <script src="../courses.js"></script>
 <script>
 {
-const {SERVER,BASE,ytId,norm,merge}=LPC,KEY='lpc-admin-session';
+const {SERVER,ytId,thumb,norm,flat}=LPC,KEY='lpc-admin-session';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const num=n=>n.toLocaleString('ko-KR');
@@ -239,7 +310,7 @@ const when=t=>new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'n
 const kday=t=>new Date(t+9*3600e3).toISOString().slice(0,10); // 한국 날짜
 const STATUS={new:'새 신청',contacted:'연락함',done:'완료'};
 const store=v=>{try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY);}catch{}};
-let session='',me=null,data=norm(),C=[],apps=[],views=[],today='',team=null,filter='all',range='30';
+let session='',me=null,data=norm(),saved=data,C=[],apps=[],views=[],today='',team=null,filter='all',range='30';
 try{session=localStorage.getItem(KEY)||'';}catch{}
 
 // ── 서버 ──
@@ -250,21 +321,62 @@ async function api(action,body={}){
   if(!r.ok){if(r.status===401)gate(j.error);throw new Error(j.error||`요청이 실패했습니다. (${r.status})`);}
   return j;
 }
-const setData=d=>{data=norm(d);C=merge(data);};
+const copy=o=>JSON.parse(JSON.stringify(o));
+const use=d=>{data=d;C=flat(d).map(x=>({...x,hide:x.off||x.k.off}));};
+const setData=d=>{saved=norm(d);use(copy(saved));};
 async function refresh(){
   const [a,b]=await Promise.all([api('read'),api('inbox')]);
   setData(a.data);me=a.me;apps=b.apps;views=b.views;today=b.today;
   team=me.owner?await api('team'):null;
 }
+// ── 저장 ──
 // 최신 데이터를 받아 change를 적용하고 저장합니다. 다른 저장과 겹치면 한 번 더 시도합니다.
-async function commit(note,change){
+async function push(note,change){
   for(let n=0;n<2;n++){
-    const r=await api('read'),d=norm(r.data);
+    const r=await api('read'),d=norm(r.data),before=copy(d);
     change(d);
-    if((await api('write',{data:d,rev:r.rev,note})).ok){setData(d);return;}
+    const w=await api('write',{data:d,rev:r.rev,note});
+    if(w.ok)return {before,after:d,rev:w.rev};
   }
   throw new Error('다른 저장과 겹쳤습니다. 잠시 뒤 다시 시도해 주세요.');
 }
+// 화면을 먼저 바꾸고 차례대로 저장합니다. 실패하면 마지막으로 저장된 상태로 돌아갑니다.
+let line=Promise.resolve(),waiting=0;
+function save(note,change,msg,draw=true){
+  change(data);use(data);if(draw)render();
+  waiting++;toast('저장하는 중…');
+  line=line.then(()=>push(note,change)).then(r=>{
+    waiting--;saved=copy(r.after);
+    if(waiting)return;
+    const same=JSON.stringify(r.after)===JSON.stringify(data);use(r.after);if(!same)render();
+    toast(msg,()=>undo(note,r));
+  },e=>{waiting--;if(!waiting&&me){use(copy(saved));render();toast(`저장하지 못했습니다. ${e.message}`,null,1);}});
+}
+// 입력 창에서는 저장이 끝난 뒤에 닫습니다.
+async function commit(note,change,msg,at){
+  await line;
+  const r=await push(note,change);
+  setData(r.after);dirty=false;dlg.close();render();toast(msg,()=>undo(note,r));
+  if(at)[...main.querySelectorAll('[data-sort]')].find(x=>x.dataset.sort+x.dataset.id===at)?.querySelector('.link,.btn[data-cat]')?.focus();
+}
+async function undo(note,r){
+  toast('되돌리는 중…');
+  try{
+    if(!(await api('write',{data:r.before,rev:r.rev,note:`되돌리기: ${note}`})).ok)throw new Error('그 뒤에 다른 변경이 있어 되돌릴 수 없습니다.');
+    setData(r.before);render();toast('되돌렸습니다.');
+  }catch(e){toast(e.message,null,1);}
+}
+let tt=0;
+function toast(msg,back,bad){
+  const t=$('toast');clearTimeout(tt);
+  t.className=bad?'bad':'';t.innerHTML=`<span>${esc(msg)}</span>${back?'<button type="button">되돌리기</button>':''}<button type="button" aria-label="알림 닫기">닫기</button>`;
+  t.hidden=false;
+  const [a,b]=t.querySelectorAll('button');
+  if(back)a.onclick=back;
+  (b||a).onclick=()=>t.hidden=true;
+  if(!back&&!bad)tt=setTimeout(()=>t.hidden=true,4000);   // 되돌리기가 있는 알림은 다음 작업 때까지 남겨 둡니다.
+}
+addEventListener('beforeunload',e=>{if(waiting||moved||dirty)e.preventDefault();});
 // 버튼을 누르는 동안 막고, 실패하면 이유를 보여 줍니다.
 async function busy(btn,out,fn){
   const t=btn.textContent;btn.disabled=true;btn.textContent='처리하는 중…';out.className='msg';out.textContent='';
@@ -287,7 +399,7 @@ let resetting=!!code;
 function gate(msg){
   session='';store('');me=null;apps=[];views=[];team=null;$('main').innerHTML='';
   if($('dlg').open)$('dlg').close();
-  $('app').hidden=$('mOpen').hidden=true;$('gate').hidden=false;
+  $('app').hidden=$('mOpen').hidden=$('toast').hidden=true;dirty=false;$('gate').hidden=false;
   $('g_idf').hidden=resetting;
   $('gateT').textContent=resetting?'새 비밀번호 정하기':'로그인';
   $('g_pwl').textContent=resetting?'새 비밀번호 (6자 이상)':'비밀번호';
@@ -330,26 +442,53 @@ const tag=s=>`<span class="tag ${s}">${STATUS[s]}</span>`;
 const titleOf=a=>C.find(x=>x.id===a.course)?.t||a.title;
 
 // ── 화면 ──
+const GRIP='<svg width="16" height="22" viewBox="0 0 16 22" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="4" cy="11" r="2"/><circle cx="12" cy="11" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="12" cy="18" r="2"/></svg>';
+const grip=t=>`<button class="grip" type="button" aria-label="${esc(t)} 순서 옮기기" title="끌어서 옮기기 (누르면 위로·아래로 버튼)">${GRIP}</button>`;
+const pic=yt=>ytId(yt)?`<span class="thumb">영상<img src="${thumb(yt)}" alt="" loading="lazy" onerror="this.remove()"></span>`:'<span class="thumb none">영상 없음</span>';
+const sw=(kind,x,t)=>`<button class="sw" type="button" role="switch" aria-checked="${!x.off}" aria-label="${esc(t)} 사이트에 공개" data-sw="${kind}" data-id="${esc(x.id)}"><i></i><span>${x.off?'숨김':'공개'}</span></button>`;
+const row=(kind,x,meta)=>`<li class="row${x.off?' off':''}" data-sort="${kind}" data-id="${esc(x.id)}">${grip(x.t)}${pic(x.yt)}
+  <div class="rt"><button class="link" type="button" data-${kind}="${esc(x.id)}">${esc(x.t)}</button><span class="small mute">${meta}</span></div>${sw(kind,x,x.t)}
+  <div class="ra"><button class="btn" type="button" data-${kind}="${esc(x.id)}" aria-label="${esc(x.t)} 수정">수정</button><button class="btn bad" type="button" data-del="${kind}" data-id="${esc(x.id)}" aria-label="${esc(x.t)} 삭제">삭제</button></div></li>`;
+// 휴대폰에서는 카테고리를 접어 두고, 누른 것만 폅니다.
+const small=matchMedia('(max-width:760px)'),flip=new Set(),shut=id=>small.matches!==flip.has(id);
+const turn=id=>flip.has(id)?flip.delete(id):flip.add(id),unfold=id=>shut(id)&&turn(id);
+const bin=(...kinds)=>{const l=data.trash.filter(t=>kinds.includes(t.kind)).reverse();return l.length?`<details class="more box"><summary>최근 삭제한 항목 ${l.length}개</summary><p class="hint">삭제한 날부터 30일 동안 되살릴 수 있습니다.</p><ul class="todo">${l.map(t=>`<li><span>${esc(t.x.t||t.x.name)} <span class="small mute">${KIND[t.kind][1]}, ${when(t.at)} 삭제</span></span><button class="btn" type="button" data-back="${t.kind}" data-id="${esc(t.x.id)}" aria-label="${esc(t.x.t||t.x.name)} 되살리기">되살리기</button></li>`).join('')}</ul></details>`:'';};
 const VIEWS={
   home(){
     const m=month(),p=prev(m),now=sum(m),was=sum(p,p+'-99'),fresh=apps.filter(a=>a.status==='new');
-    return `<div class="top"><h1>대시보드</h1><button class="btn" type="button" data-refresh>새로고침</button></div>
+    const open=C.filter(x=>!x.hide),novid=open.filter(x=>!ytId(x.yt)),ban=data.banners.filter(b=>!b.off);
+    const todo=[
+      fresh.length&&[`답변을 기다리는 신청이 ${num(fresh.length)}건 있습니다.`,'<a class="btn main" href="#apps">신청 보기</a>'],
+      !ban.length&&['첫 화면에 나오는 배너 영상이 없습니다. 지금은 기본 그림이 보입니다.','<button class="btn" type="button" data-banner="">배너 영상 추가</button>'],
+      novid.length&&[`공개 중인 강의 ${num(novid.length)}개에 영상이 없습니다.`,'<a class="btn" href="#courses">강의 보기</a>']
+    ].filter(Boolean);
+    return `<div class="top"><h1>홈</h1><div class="acts"><button class="btn" type="button" data-refresh>새로고침</button><button class="btn main" type="button" data-course="">강의 추가</button></div></div>
+    <section class="box"><h2>할 일</h2>${todo.length?`<ul class="todo">${todo.map(t=>`<li><span>${t[0]}</span>${t[1]}</li>`).join('')}</ul>`:'<p class="mute">지금 처리할 일이 없습니다.</p>'}</section>
     <div class="tiles">
-      <a href="#views"><span>이번 달 샘플 조회수</span><b>${num(now)}회</b><span>지난달 ${num(was)}회</span></a>
+      <a href="#views"><span>이번 달 영상 조회수</span><b>${num(now)}회</b><span>지난달 ${num(was)}회</span></a>
       <a href="#apps"><span>이번 달 수강 신청</span><b>${num(apps.filter(a=>kday(a.at)>=m).length)}건</b><span>보관 중 ${num(apps.length)}건</span></a>
       <a href="#apps"><span>답변 전 신청</span><b>${num(fresh.length)}건</b><span>${fresh.length?'연락이 필요합니다':'모두 처리했습니다'}</span></a>
-      <a href="#courses"><span>공개 중인 강의</span><b>${C.filter(x=>!x.hidden).length}개</b><span>샘플 영상 ${C.filter(x=>!x.hidden&&ytId(x.yt)).length}개</span></a>
+      <a href="#courses"><span>공개 중인 강의</span><b>${open.length}개</b><span>영상 있는 강의 ${open.length-novid.length}개</span></a>
     </div>
     <div class="two">
       <section class="box"><h2>이번 달 강의별 조회와 신청</h2>${courseTable(m)}</section>
       <section class="box"><h2>답변 전 신청</h2>${fresh.length?`<table><tbody>${fresh.slice(0,6).map(a=>`<tr><td><button class="link" type="button" data-app="${a.id}">${esc(a.name)}</button><div class="small mute">${esc(titleOf(a))}</div></td><td class="n small mute">${when(a.at)}</td></tr>`).join('')}</tbody></table>${fresh.length>6?`<a href="#apps">${fresh.length}건 모두 보기</a>`:''}`:'<p class="mute">새 신청이 없습니다.</p>'}</section>
     </div>`;
   },
+  banners(){
+    return `<div class="top"><h1>첫 화면 배너</h1><div class="acts"><a class="btn long" href="../" target="_blank" rel="noopener">사이트에서 확인</a><button class="btn main" type="button" data-banner="">배너 영상 추가</button></div></div>
+    <p class="mute">사이트 맨 위에 나오는 영상입니다. 위에서부터 차례로 나오고, 끌어서 순서를 바꿉니다.</p>
+    ${data.banners.length?`<section class="cat"><ul class="rows">${data.banners.map(b=>row('banner',b,b.link&&C.some(x=>x.id===b.link)?`연결한 강의: ${esc(C.find(x=>x.id===b.link).t)}`:'연결한 강의 없음')).join('')}</ul></section>`
+      :'<section class="box"><h2>아직 배너 영상이 없습니다</h2><p>지금은 기본 그림이 나옵니다. 30초 안팎의 소개 영상을 유튜브에 올리고 주소를 등록해 보세요.</p><div><button class="btn main" type="button" data-banner="">첫 배너 영상 추가</button></div></section>'}${bin('banner')}`;
+  },
   courses(){
-    return `<div class="top"><h1>강의·영상</h1><button class="btn main" type="button" data-course="">새 강의 등록</button></div>
-    <p class="mute">강의 이름을 누르면 내용과 샘플 영상을 고칠 수 있습니다. 저장하면 사이트에 바로 반영됩니다.</p>
-    <section class="box"><table class="fold"><thead><tr><th>강의</th><th>분야</th><th class="n">강 수</th><th>샘플 영상</th><th>상태</th></tr></thead><tbody>${
-      C.map(x=>`<tr><td class="first"><button class="link" type="button" data-course="${esc(x.id)}">${esc(x.t)}</button></td><td>${esc(x.cat)}</td><td class="n">${x.l.length}강</td><td data-l="샘플 영상">${ytId(x.yt)?'있음':'<span class="mute">없음</span>'}</td><td>${x.hidden?'<span class="tag">숨김</span>':'공개'}</td></tr>`).join('')}</tbody></table></section>`;
+    return `<div class="top"><h1>강의·카테고리</h1><div class="acts"><a class="btn long" href="../#courses" target="_blank" rel="noopener">사이트에서 확인</a><button class="btn" type="button" data-cat="">카테고리 추가</button><button class="btn main" type="button" data-course="">강의 추가</button></div></div>
+    <p class="mute">여기 보이는 순서대로 사이트에 나옵니다. 왼쪽 점 6개를 잡고 끌면 순서가 바뀌고, 강의는 다른 카테고리로도 옮길 수 있습니다.</p>
+    <div class="board" id="board">${data.cats.map(k=>{const l=data.courses.filter(x=>x.cat===k.id);return `<section class="cat${shut(k.id)?' shut':''}" data-sort="cat" data-id="${esc(k.id)}">
+      <div class="cath">${grip(k.name)}<div class="nm"><h2>${esc(k.name)}</h2><button class="fold1" type="button" data-fold="${esc(k.id)}" aria-expanded="${!shut(k.id)}" aria-label="${esc(k.name)} 강의 목록">강의 ${l.length}개</button></div>
+        ${sw('cat',k,k.name)}<button class="btn" type="button" data-course="" data-in="${esc(k.id)}" aria-label="${esc(k.name)}에 강의 추가">강의 추가</button><button class="btn" type="button" data-cat="${esc(k.id)}" aria-label="${esc(k.name)} 카테고리 수정">수정</button><button class="btn bad" type="button" data-del="cat" data-id="${esc(k.id)}" aria-label="${esc(k.name)} 카테고리 삭제">삭제</button></div>
+      <ul class="rows">${l.map(x=>row('course',x,x.l.length?`커리큘럼 ${x.l.length}강`:'커리큘럼 없음')).join('')}</ul></section>`;}).join('')}</div>
+    ${data.cats.length?'':'<section class="box"><p>카테고리가 없습니다. 카테고리를 먼저 추가해 주세요.</p></section>'}${bin('course','cat')}`;
   },
   views(){
     const t=Date.parse(today),back=n=>new Date(t-n*864e5).toISOString().slice(0,10);
@@ -363,10 +502,10 @@ const VIEWS={
     }
     const max=Math.max(4,...bars.map(b=>b.n)),all=bars.reduce((n,b)=>n+b.n,0);
     return `<div class="top"><h1>조회수</h1><div class="seg" role="group" aria-label="기간">${[['7','최근 7일'],['30','최근 30일'],['12','최근 12개월']].map(([k,l])=>`<button type="button" data-range="${k}" aria-pressed="${k===range}">${l}</button>`).join('')}</div></div>
-    <section class="box"><h2>샘플 조회수 ${num(all)}회</h2>
+    <section class="box"><h2>영상 조회수 ${num(all)}회</h2>
       <div class="chart"><span class="max">${num(max)}회</span><div class="bars">${bars.map(b=>`<button type="button" data-tip="${b.l} ${num(b.n)}회" aria-label="${b.l} ${num(b.n)}회"><i style="height:${b.n/max*100}%"></i></button>`).join('')}</div>
       <div class="axis"><span>${bars[0].s}</span><span>${bars[bars.length>>1].s}</span><span>${bars.at(-1).s}</span></div><div class="tip" hidden></div></div>
-      <p class="hint">샘플 영상을 30초 이상(짧은 영상은 끝까지) 재생하면 1회입니다. 같은 사람이 30분 안에 다시 보면 더하지 않습니다.</p>
+      <p class="hint">강의 영상을 30초 이상(짧은 영상은 끝까지) 재생하면 1회입니다. 같은 사람이 30분 안에 다시 보면 더하지 않습니다.</p>
     </section>
     <section class="box"><h2>강의별 조회와 신청</h2>${courseTable(from)}</section>`;
   },
@@ -375,32 +514,32 @@ const VIEWS={
     return `<div class="top"><h1>신청·문의</h1><div class="acts"><button class="btn" type="button" data-refresh>새로고침</button><button class="btn" type="button" id="csv"${apps.length?'':' disabled'}>엑셀로 내려받기</button></div></div>
     <div class="seg" role="group" aria-label="상태">${[['all','전체'],...Object.entries(STATUS)].map(([k,l])=>`<button type="button" data-filter="${k}" aria-pressed="${k===filter}">${l} ${num(k==='all'?apps.length:apps.filter(a=>a.status===k).length)}</button>`).join('')}</div>
     <section class="box">${list.length?`<table class="fold"><thead><tr><th>이름</th><th>강의</th><th>인원</th><th>신청일</th><th>상태</th></tr></thead><tbody>${
-      list.map(a=>`<tr><td class="first"><button class="link" type="button" data-app="${a.id}">${esc(a.name)}</button>${a.company?`<div class="small mute">${esc(a.company)}</div>`:''}</td><td class="first">${esc(titleOf(a))}${a.message?'<div class="small mute">문의 있음</div>':''}</td><td>${esc(a.people)}</td><td>${when(a.at)}</td><td>${tag(a.status)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">해당하는 신청이 없습니다.</p>'}<p class="msg" id="appsMsg" role="status"></p></section>
+      list.map(a=>`<tr><td class="first"><button class="link" type="button" data-app="${a.id}">${esc(a.name)}</button>${a.company?`<div class="small mute">${esc(a.company)}</div>`:''}</td><td class="first">${esc(titleOf(a))}${a.message?'<div class="small mute">문의 있음</div>':''}</td><td>${esc(a.people)}</td><td>${when(a.at)}</td><td><select class="st ${a.status}" data-st="${a.id}" aria-label="${esc(a.name)} 처리 상태">${Object.entries(STATUS).map(([k,l])=>`<option value="${k}"${k===a.status?' selected':''}>${l}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`:'<p class="empty">해당하는 신청이 없습니다.</p>'}<p class="msg" id="appsMsg" role="status"></p></section>
     <p class="hint">신청은 접수일부터 1년이 지나면 자동으로 삭제됩니다.</p>`;
   },
   settings(){
     return `<h1>설정</h1>
-    <div class="two">
-      <form class="box" id="pwf"><h2>내 비밀번호 바꾸기</h2>
-        <input value="${esc(me.id)}" autocomplete="username" hidden>
-        <div class="f"><label for="p_old">지금 비밀번호</label><input id="p_old" type="password" autocomplete="current-password" required></div>
-        <div class="f"><label for="p_new">새 비밀번호 (6자 이상)</label><input id="p_new" type="password" autocomplete="new-password" required></div>
-        <p class="msg" role="status"></p><div><button class="btn main">바꾸기</button></div>
-      </form>
-      ${me.owner?`<form class="box" id="addf" autocomplete="off"><h2>운영자 계정 추가</h2><p class="hint">운영자는 강의, 조회수, 신청만 다룰 수 있습니다.</p>
-        <div class="f"><label for="n_name">이름</label><input id="n_name" required></div>
+    <form class="box" id="pwf"><h2>내 비밀번호 바꾸기</h2>
+      <input value="${esc(me.id)}" autocomplete="username" hidden>
+      <div class="grid"><div class="f"><label for="p_old">지금 비밀번호</label><input id="p_old" type="password" autocomplete="current-password" required></div>
+      <div class="f"><label for="p_new">새 비밀번호 (6자 이상)</label><input id="p_new" type="password" autocomplete="new-password" required></div></div>
+      <p class="msg" role="status"></p><div><button class="btn main">바꾸기</button></div>
+    </form>
+    ${me.owner?`<section class="box"><h2>최근 작업 기록</h2>${team.log.length?`<table><thead><tr><th>시간</th><th>계정</th><th>작업</th></tr></thead><tbody>${team.log.slice(0,30).map(l=>`<tr><td class="small mute">${when(l.at)}</td><td>${esc(l.who)}</td><td>${esc(l.what)}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">아직 기록이 없습니다.</p>'}</section>
+    <section class="box"><details class="more"${team.accounts.length?' open':''}><summary>직원 계정 ${team.accounts.length?`${team.accounts.length}개`:'(혼자 운영하면 필요 없습니다)'}</summary>
+      ${team.accounts.length?`<table><tbody>${team.accounts.map(a=>`<tr><td>${esc(a.name)} <span class="mute">${esc(a.id)}</span></td><td class="n"><button class="btn bad" type="button" data-delacc="${esc(a.id)}">계정 삭제</button></td></tr>`).join('')}</tbody></table>`:''}<p class="msg" id="accMsg" role="status"></p>
+      <form id="addf" autocomplete="off" class="view"><p class="hint">직원은 배너, 강의, 조회수, 신청만 다룰 수 있습니다.</p>
+        <div class="grid"><div class="f"><label for="n_name">이름</label><input id="n_name" required></div>
         <div class="f"><label for="n_id">아이디 (영어 소문자·숫자 3자 이상)</label><input id="n_id" autocapitalize="none" spellcheck="false" required></div>
-        <div class="f"><label for="n_pw">처음 비밀번호 (6자 이상)</label><input id="n_pw" type="password" autocomplete="new-password" required></div>
-        <p class="msg" role="status"></p><div><button class="btn main">추가</button></div>
-      </form>`:''}
-    </div>
-    ${me.owner?`<section class="box"><h2>계정</h2><table><tbody><tr><td>대표 <span class="mute">admin</span></td><td class="n mute">전체 권한</td></tr>${
-      team.accounts.map(a=>`<tr><td>${esc(a.name)} <span class="mute">${esc(a.id)}</span></td><td class="n"><button class="btn bad" type="button" data-delacc="${esc(a.id)}">계정 삭제</button></td></tr>`).join('')}</tbody></table><p class="msg" id="accMsg" role="status"></p></section>
-    <section class="box"><h2>최근 작업 기록</h2>${team.log.length?`<table><thead><tr><th>시간</th><th>계정</th><th>작업</th></tr></thead><tbody>${team.log.map(l=>`<tr><td class="small mute">${when(l.at)}</td><td>${esc(l.who)}</td><td>${esc(l.what)}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">아직 기록이 없습니다.</p>'}</section>`:''}`;
+        <div class="f"><label for="n_pw">처음 비밀번호 (6자 이상)</label><input id="n_pw" type="password" autocomplete="new-password" required></div></div>
+        <p class="msg" role="status"></p><div><button class="btn">직원 계정 추가</button></div>
+      </form></details></section>`:''}`;
   }
 };
+let held=null,moved=0,late=false;   // 끌고 있는 항목, 키보드로 옮긴 뒤 저장 대기
 function render(){
   if(!me)return;
+  if(held){late=true;return;}
   const h=location.hash.slice(1),k=Object.hasOwn(VIEWS,h)?h:'home';
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const n=apps.filter(a=>a.status==='new').length;
@@ -408,16 +547,28 @@ function render(){
   $('main').innerHTML=`<div class="view">${VIEWS[k]()}</div>`;
   $('main').querySelectorAll('[data-delacc]').forEach(b=>twice(b,$('accMsg'),async()=>{await api('account-del',{id:b.dataset.delacc});team=await api('team');render();}));
 }
-addEventListener('hashchange',()=>{render();scrollTo(0,0);});
+addEventListener('hashchange',()=>{flush();render();scrollTo(0,0);});
 
 $('main').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if('refresh' in d){b.disabled=true;refresh().then(render).catch(err=>{b.disabled=false;b.textContent=err.message;});}
-  else if('course' in d)courseDlg(d.course);
+  else if('course' in d)courseDlg(d.course,d.in);
+  else if('banner' in d)bannerDlg(d.banner);
+  else if('cat' in d)catDlg(d.cat);
+  else if(d.fold){turn(d.fold);b.closest('.cat').classList.toggle('shut',shut(d.fold));b.setAttribute('aria-expanded',!shut(d.fold));}
+  else if(d.back)restore(d.back,d.id);
+  else if(d.sw)toggle(d.sw,d.id);
+  else if(d.del)remove(d.del,d.id);
   else if(d.app)appDlg(+d.app);
   else if(d.filter){filter=d.filter;render();}
   else if(d.range){range=d.range;render();}
   else if(b.id==='csv')busy(b,$('appsMsg'),async()=>{await api('app-export');csv();});
+});
+$('main').addEventListener('change',e=>{
+  const s=e.target.closest('[data-st]');if(!s)return;
+  const a=apps.find(a=>a.id===+s.dataset.st),status=s.value,old=a.status;
+  a.status=status;render();toast('저장하는 중…');
+  api('app-set',{id:a.id,status,memo:a.memo}).then(()=>toast(`${a.name}님 신청을 ‘${STATUS[status]}’으로 바꿨습니다.`),err=>{a.status=old;render();toast(err.message,null,1);});
 });
 for(const [on,off] of [['pointerover','pointerout'],['focusin','focusout']]){
   $('main').addEventListener(on,e=>{
@@ -442,73 +593,275 @@ $('main').addEventListener('submit',e=>{
   });
 });
 
-// ── 강의 창 ──
-const dlg=$('dlg');
-function openDlg(html){dlg.innerHTML=html;dlg.showModal();dlg.scrollTop=0;}
-function courseDlg(id){
-  const x=C.find(c=>c.id===id)||{cat:'',t:'',yt:'',w:[],l:[]},base=BASE.find(b=>b.id===id);
-  openDlg(`<form novalidate><h2 id="dlgT">${id?'강의 고치기':'새 강의 등록'}</h2>
-    <div class="grid">
-      <div class="f"><label for="c_cat">분야</label><input id="c_cat" list="cats" value="${esc(x.cat)}" placeholder="예: 계약"><datalist id="cats">${[...new Set(C.map(c=>c.cat))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
-      <div class="f"><label for="c_t">강의명</label><input id="c_t" value="${esc(x.t)}" placeholder="예: 비밀유지계약서 검토"></div>
-      <div class="f wide"><label for="c_yt">샘플 영상 (유튜브 주소)</label><input id="c_yt" type="url" value="${esc(x.yt)}" placeholder="https://youtu.be/..."><span class="hint">‘일부 공개’로 올린 주소를 넣으세요. 비우면 영상이 빠집니다.</span></div>
-      <div class="f wide"><label for="c_l">커리큘럼 (한 줄에 한 강씩)</label><textarea id="c_l" rows="6">${esc(x.l.join('\n'))}</textarea></div>
-      <div class="f wide"><label for="c_w">수강 대상 (한 줄에 하나씩)</label><textarea id="c_w" rows="3">${esc(x.w.join('\n'))}</textarea></div>
-      <label class="chk wide"><input type="checkbox" id="c_h"${x.hidden?' checked':''}> 사이트에서 숨기기</label>
-    </div>
-    <p class="msg" role="status"></p>
-    <div class="acts"><button class="btn main" type="submit">저장</button><button class="btn" type="button" data-close>닫기</button>
-      ${id?`<button class="btn bad sp" type="button" id="c_x">${base?'처음 내용으로 되돌리기':'강의 삭제'}</button>`:''}</div>
-  </form>`);
-  const f=dlg.querySelector('form'),out=f.querySelector('.msg'),done=()=>{dlg.close();render();};
+// ── 순서 옮기기: 끌기, 키보드 화살표, 버튼 ──
+const main=$('main'),listOf=el=>el.parentElement;
+const items=(list,not)=>[...list.children].filter(x=>x.dataset.sort&&x!==not);
+const lists=el=>el.dataset.sort==='course'?[...document.querySelectorAll('#board .rows')]:[listOf(el)];
+const nameOf=el=>(el.querySelector('.rt .link')||el.querySelector('h2')).textContent;
+function order(){
+  const ids=q=>[...main.querySelectorAll(q)].map(x=>x.dataset.id);
+  return JSON.stringify({banners:ids('[data-sort=banner]'),cats:ids('[data-sort=cat]'),courses:[...main.querySelectorAll('[data-sort=course]')].map(x=>[x.dataset.id,x.closest('.cat').dataset.id])});
+}
+function saveOrder(el){
+  const o=JSON.parse(order()),by=(a,ids)=>{const at=new Map(ids.map((k,i)=>[k,i]));a.sort((x,y)=>(at.get(x.id)??1e9)-(at.get(y.id)??1e9));};
+  document.querySelectorAll('#board .cat').forEach(c=>c.querySelector('.fold1').textContent=`강의 ${items(c.querySelector('.rows')).length}개`);
+  save(`순서 변경: ${nameOf(el)}`,d=>{
+    if(o.banners.length)by(d.banners,o.banners);
+    if(o.cats.length){
+      by(d.cats,o.cats);by(d.courses,o.courses.map(c=>c[0]));
+      const to=new Map(o.courses);for(const x of d.courses){const k=to.get(x.id);if(k&&d.cats.some(c=>c.id===k))x.cat=k;}
+    }
+  },`‘${nameOf(el)}’ 순서를 바꿨습니다.`,false);
+}
+main.addEventListener('pointerdown',e=>{
+  const g=e.target.closest('.grip');if(!g||e.button||held)return;
+  const el=g.closest('[data-sort]'),y0=e.clientY;let y=y0,ph=null,off=0,h=0,raf=0,was='';
+  const start=()=>{
+    flush();$('mv').hidePopover();was=order();held=el;document.body.classList.add('dragging');
+    const top=el.getBoundingClientRect().top;
+    if(el.dataset.sort==='cat'){main.classList.add('catdrag');scrollBy(0,el.getBoundingClientRect().top-top);}   // 카테고리를 옮길 때는 강의를 접어 한눈에 보이게 합니다.
+    const r=el.getBoundingClientRect();h=r.height;off=Math.min(y0-top,h-6);
+    ph=document.createElement(el.tagName==='LI'?'li':'div');ph.className='ph';ph.style.height=h+'px';el.before(ph);
+    el.classList.add('drag');Object.assign(el.style,{width:r.width+'px',left:r.left+'px',height:h+'px'});
+    raf=requestAnimationFrame(step);
+  };
+  const place=()=>{
+    el.style.top=y-off+'px';
+    const mid=y-off+h/2,all=lists(el),list=all.find(l=>(l.closest('.cat')||l).getBoundingClientRect().bottom>mid)||all.at(-1);
+    const box=list.closest('.cat');if(box?.classList.contains('shut')&&el.dataset.sort==='course'){unfold(box.dataset.id);box.classList.remove('shut');box.querySelector('.fold1').setAttribute('aria-expanded','true');}
+    const next=items(list,el).find(x=>{const r=x.getBoundingClientRect();return r.top+r.height/2>mid;});
+    if(next?ph.nextElementSibling!==next:ph!==list.lastElementChild||listOf(ph)!==list)next?next.before(ph):list.append(ph);
+  };
+  const step=()=>{   // 화면 끝으로 가면 저절로 스크롤합니다.
+    const up=90-y,down=y-(innerHeight-90);
+    if(up>0)scrollBy(0,-Math.min(18,up/4));else if(down>0)scrollBy(0,Math.min(18,down/4));
+    place();raf=requestAnimationFrame(step);
+  };
+  const move=ev=>{if(ev.pointerId!==e.pointerId)return;y=ev.clientY;if(!ph&&Math.abs(y-y0)>4)start();};
+  const end=ok=>{
+    for(const [n,f] of on)removeEventListener(n,f,true);
+    if(!ph)return;
+    dragged=Date.now();
+    cancelAnimationFrame(raf);
+    if(ok)ph.replaceWith(el);else ph.remove();
+    el.classList.remove('drag');el.removeAttribute('style');main.classList.remove('catdrag');document.body.classList.remove('dragging');
+    held=null;if(el.dataset.sort==='cat')el.scrollIntoView({block:'nearest'});
+    const redraw=late;late=false;
+    if(ok&&order()!==was)saveOrder(el);
+    if(redraw)render();
+  };
+  const on=[['pointermove',move],['pointerup',ev=>ev.pointerId===e.pointerId&&end(true)],['pointercancel',ev=>ev.pointerId===e.pointerId&&end(false)],['keydown',ev=>{if(ev.key==='Escape'&&ph){ev.preventDefault();end(false);}}]];
+  g.setPointerCapture(e.pointerId);
+  for(const [n,f] of on)addEventListener(n,f,true);
+});
+// 한 칸씩 옮긴 것은 잠깐 모았다가 한 번에 저장합니다.
+let last=null;
+function flush(){if(!moved)return;clearTimeout(moved);moved=0;saveOrder(last);}
+function shift(el,go){
+  const list=listOf(el),sib=items(list),i=sib.indexOf(el),all=lists(el),k=all.indexOf(list);
+  if(go==='top')i?sib[0].before(el):0;
+  else if(go==='end')i<sib.length-1?sib.at(-1).after(el):0;
+  else if(go==='up'){if(i)sib[i-1].before(el);else if(k>0)all[k-1].append(el);}
+  else if(i<sib.length-1)sib[i+1].after(el);else if(k<all.length-1)all[k+1].prepend(el);
+  if(listOf(el)===list&&items(list).indexOf(el)===i)return;
+  el.scrollIntoView({block:'nearest'});
+  const now=items(listOf(el)),cat=el.dataset.sort==='course'?nameOf(el.closest('.cat'))+' ':'';
+  $('say').textContent=`${cat}${now.length}개 중 ${now.indexOf(el)+1}번째`;
+  last=el;clearTimeout(moved);moved=setTimeout(flush,700);
+}
+main.addEventListener('keydown',e=>{
+  const g=e.target.closest('.grip'),go={ArrowUp:'up',ArrowDown:'down'}[e.key];if(!g||!go||held)return;
+  e.preventDefault();shift(g.closest('[data-sort]'),go);g.focus();
+});
+let mvFor=null;
+function menu(g){
+  mvFor=g.closest('[data-sort]');const m=$('mv'),cs=mvFor.dataset.sort==='course',at=cs&&mvFor.closest('.cat').dataset.id,r=g.getBoundingClientRect();
+  $('mvc').hidden=!cs;if(cs)$('mvs').innerHTML='<option value="">선택하세요</option>'+data.cats.filter(k=>k.id!==at).map(k=>`<option value="${esc(k.id)}">${esc(k.name)}</option>`).join('');
+  m.showPopover();m.style.left=r.left+'px';m.style.top=Math.max(8,Math.min(r.bottom+4,innerHeight-m.offsetHeight-8))+'px';m.querySelector('button').focus();
+}
+let dragged=0;   // 끌고 난 직후의 클릭은 버튼을 띄우지 않습니다.
+main.addEventListener('click',e=>{const g=e.target.closest('.grip');if(g&&Date.now()-dragged>300)menu(g);});
+$('mv').addEventListener('click',e=>{const go=e.target.dataset.go;if(!go)return;shift(mvFor,go);if(go==='top'||go==='end'){$('mv').hidePopover();mvFor.querySelector('.grip').focus();}});
+
+$('mvs').addEventListener('change',()=>{
+  const k=$('mvs').value,to=document.querySelector(`#board .cat[data-id="${CSS.escape(k)}"]`);if(!k||!to)return;
+  $('mv').hidePopover();unfold(k);to.classList.remove('shut');to.querySelector('.rows').append(mvFor);
+  mvFor.scrollIntoView({block:'center'});mvFor.querySelector('.grip').focus();
+  clearTimeout(moved);moved=0;last=mvFor;$('say').textContent=`${nameOf(to)} 카테고리로 옮겼습니다.`;saveOrder(mvFor);
+});
+
+// ── 공개, 삭제 ──
+const KIND={banner:['banners','배너'],course:['courses','강의'],cat:['cats','카테고리']};
+const find=(kind,id)=>data[KIND[kind][0]].find(x=>x.id===id);
+function toggle(kind,id){
+  const x=find(kind,id),off=!x.off,t=x.t||x.name;
+  save(`${KIND[kind][1]} ${off?'숨기기':'공개'}: ${t}`,d=>{const x=d[KIND[kind][0]].find(x=>x.id===id);if(x)off?x.off=1:delete x.off;},`‘${t}’ ${off?'사이트에서 숨겼습니다.':'사이트에 공개했습니다.'}`);
+  main.querySelector(`[data-sw=${kind}][data-id="${CSS.escape(id)}"]`)?.focus();
+}
+const bury=(d,kind,l)=>d.trash.push(...l.map(x=>({kind,at:Date.now(),x})));
+const drop=(d,ids)=>{bury(d,'course',d.courses.filter(x=>ids.includes(x.id)));d.courses=d.courses.filter(x=>!ids.includes(x.id));for(const b of d.banners)if(ids.includes(b.link))b.link='';};
+const dropCat=(d,id)=>{bury(d,'cat',d.cats.filter(k=>k.id===id));d.cats=d.cats.filter(k=>k.id!==id);};
+function remove(kind,id){
+  const x=find(kind,id),t=x.t||x.name;
+  if(kind==='cat'&&data.courses.some(c=>c.cat===id))return catDel(x);
+  save(`${KIND[kind][1]} 삭제: ${t}`,d=>{if(kind==='course')drop(d,[id]);else if(kind==='cat')dropCat(d,id);else{bury(d,kind,d.banners.filter(b=>b.id===id));d.banners=d.banners.filter(b=>b.id!==id);}},`‘${t}’ 삭제했습니다.`);
+}
+function restore(kind,id){
+  const {x}=data.trash.find(t=>t.kind===kind&&t.x.id===id),t=x.t||x.name;
+  if(kind==='course'&&!data.cats.length){toast('카테고리를 먼저 추가해 주세요.',null,1);return;}
+  save(`${KIND[kind][1]} 되살리기: ${t}`,d=>{
+    d.trash=d.trash.filter(t=>!(t.kind===kind&&t.x.id===id));
+    const y=copy(x);if(kind==='course'&&!d.cats.some(k=>k.id===y.cat))y.cat=d.cats[0].id;
+    if(!d[KIND[kind][0]].some(z=>z.id===id))d[KIND[kind][0]].push(y);
+  },`‘${t}’ 되살렸습니다.`);
+}
+
+// ── 입력 창 ──
+const dlg=$('dlg');let dirty=false;
+function openDlg(html){flush();dlg.innerHTML=html;dirty=false;dlg.showModal();dlg.scrollTop=0;}
+dlg.addEventListener('input',()=>{dirty=true;});
+let warned=0;
+function leave(){   // 적던 내용이 있으면 한 번 더 확인합니다.
+  if(!dirty||Date.now()-warned<6000){dirty=false;warned=0;dlg.close();return;}
+  warned=Date.now();const m=dlg.querySelector('.msg');m.className='msg bad';m.textContent='저장하지 않은 내용이 있습니다. 한 번 더 누르면 저장하지 않고 닫습니다.';m.scrollIntoView({block:'nearest'});
+}
+dlg.addEventListener('cancel',e=>{if(e.target!==dlg)return;e.preventDefault();leave();});
+dlg.addEventListener('click',e=>{
+  if(e.target.closest('[data-close]'))return leave();
+  const r=e.target.closest('[data-rm]');if(r){dirty=false;dlg.close();remove(r.dataset.rm,r.dataset.id);}
+});
+const val=k=>$(k).value.trim(),newId=p=>p+Date.now().toString(36);
+const foot=(kind,id)=>`<div class="foot"><p class="msg" role="status"></p><div class="acts"><button class="btn main" type="submit">저장</button><button class="btn" type="button" data-close>닫기</button>${id?`<button class="btn bad sp keep" type="button" data-rm="${kind}" data-id="${esc(id)}">삭제</button>`:''}</div></div>`;
+const showBox=x=>`<label class="chk"><input type="checkbox" id="f_on"${x.off?'':' checked'}> 사이트에 공개</label>`;
+const setOn=x=>{if($('f_on').checked)delete x.off;else x.off=1;return x;};
+function onSubmit(miss,run){
+  const f=dlg.querySelector('form'),out=f.querySelector('.msg');
   f.addEventListener('submit',e=>{
     e.preventDefault();
-    const v=k=>$(k).value.trim(),lines=k=>v(k).split('\n').map(s=>s.trim()).filter(Boolean);
-    const cat=v('c_cat'),t=v('c_t'),yt=v('c_yt'),l=lines('c_l'),w=lines('c_w'),hide=$('c_h').checked;
-    const miss=[!cat&&'분야',!t&&'강의명',yt&&!ytId(yt)&&'유튜브 주소',!l.length&&'커리큘럼'].filter(Boolean);
-    if(miss.length){out.className='msg bad';out.textContent=`${miss.join(', ')} 항목을 확인해 주세요.`;return;}
-    busy(f.querySelector('[type=submit]'),out,async()=>{
-      const key=id||'a'+Date.now().toString(36);
-      await commit(`강의 ${id?'수정':'등록'}: ${t}`,d=>{
-        if(base){
-          d.base[id]={cat,t,w,l};
-          if(yt)d.videos[id]=yt;else delete d.videos[id];
-        }else if(id){
-          const c=d.courses.find(c=>c.id===id);if(!c)throw new Error('이 강의가 이미 삭제되었습니다.');
-          Object.assign(c,{cat,t,yt,w,l});
-        }else d.courses.push({id:key,cat,t,g:C.find(c=>c.cat===cat)?.g||'§',yt,w,l});
-        d.hidden=d.hidden.filter(h=>h!==key);if(hide)d.hidden.push(key);
-      });
-      done();
-    });
+    const m=miss().filter(Boolean);
+    if(m.length){out.className='msg bad';out.textContent=m[0][1];$(m[0][0]).setAttribute('aria-invalid','true');$(m[0][0]).focus();return;}
+    busy(f.querySelector('[type=submit]'),out,run);
   });
-  if(id)twice($('c_x'),out,async()=>{
-    await commit(`강의 ${base?'되돌리기':'삭제'}: ${x.t}`,d=>{
-      if(base)delete d.base[id];
-      else{d.courses=d.courses.filter(c=>c.id!==id);d.hidden=d.hidden.filter(h=>h!==id);}
-    });
-    done();
+}
+// 유튜브 주소 칸: 붙여 넣으면 미리보기를 보이고, 재생할 수 있는 영상인지 확인하고, 빈 제목을 채웁니다.
+const videoField=(yt,hint)=>`<div class="f"><label for="f_yt">유튜브 주소</label><input id="f_yt" type="url" inputmode="url" value="${esc(yt)}" placeholder="https://youtu.be/..."><div class="vid"><div id="f_pic">${pic(yt)}</div><p class="hint" id="f_vs" role="status">${hint}</p></div></div>`;
+const VIDEO={ok:'재생할 수 있는 영상입니다.',private:'비공개이거나 다른 사이트에서 재생할 수 없게 막힌 영상입니다. 유튜브에서 ‘일부 공개’로 바꿔 주세요.',missing:'유튜브에 없는 영상입니다. 주소를 다시 복사해 주세요.',unknown:'지금은 영상을 확인하지 못했습니다. 저장한 뒤 사이트에서 재생해 보세요.'};
+function watchVideo(){
+  let now=ytId(val('f_yt'));
+  $('f_yt').addEventListener('input',async()=>{
+    const v=ytId(val('f_yt'));if(v===now&&v)return;now=v;
+    $('f_pic').innerHTML=pic(val('f_yt'));
+    if(!v){$('f_vs').textContent=val('f_yt')?'유튜브 주소가 아닙니다. 유튜브의 ‘공유’에서 복사한 주소를 넣어 주세요.':'주소를 비우면 영상이 빠집니다.';return;}
+    $('f_vs').textContent='영상을 확인하는 중…';
+    const r=await api('video',{video:v}).catch(()=>({state:'unknown'}));
+    if(now!==v||!$('f_vs'))return;
+    $('f_vs').textContent=VIDEO[r.state]||VIDEO.unknown;
+    if(r.title&&!val('f_t'))$('f_t').value=r.title;
   });
+}
+const badVideo=need=>{const v=val('f_yt');return (need?!ytId(v):v&&!ytId(v))&&['f_yt',v?'유튜브 주소가 아닙니다. 유튜브의 ‘공유’에서 복사한 주소를 넣어 주세요.':'유튜브 주소를 넣어 주세요.'];};
+
+function courseDlg(id,into){
+  const x=find('course',id)||{cat:into||(data.cats.length===1?data.cats[0].id:''),t:'',yt:'',l:[],w:[]},NEW='+';
+  openDlg(`<form novalidate><h2 id="dlgT">${id?'강의 수정':'강의 추가'}</h2>
+    ${videoField(x.yt,'‘일부 공개’로 올린 주소를 붙여 넣으세요. 영상은 나중에 넣어도 됩니다.')}
+    <div class="grid"><div class="f"><label for="f_cat">카테고리</label><select id="f_cat"><option value="">선택하세요</option>${data.cats.map(k=>`<option value="${esc(k.id)}"${k.id===x.cat?' selected':''}>${esc(k.name)}</option>`).join('')}<option value="${NEW}">+ 새 카테고리 만들기</option></select></div>
+    <div class="f" id="f_nk" hidden><label for="f_new">새 카테고리 이름</label><input id="f_new" placeholder="예: 형사"></div></div>
+    <div class="f"><label for="f_t">강의명</label><input id="f_t" value="${esc(x.t)}" placeholder="예: 비밀유지계약서 검토"></div>
+    <details class="more"${x.l.length||x.w.length?' open':''}><summary>강의 소개 더 적기 (선택)</summary><div class="view">
+      <div class="f"><label for="f_l">커리큘럼 (한 줄에 한 강씩)</label><textarea id="f_l" rows="5">${esc(x.l.join('\n'))}</textarea></div>
+      <div class="f"><label for="f_w">수강 대상 (한 줄에 하나씩)</label><textarea id="f_w" rows="3">${esc(x.w.join('\n'))}</textarea></div></div></details>
+    ${showBox(x)}${foot('course',id)}</form>`);
+  watchVideo();
+  const kind=()=>{$('f_nk').hidden=$('f_cat').value!==NEW;};
+  $('f_cat').addEventListener('change',()=>{kind();if(!$('f_nk').hidden)$('f_new').focus();});kind();
+  const lines=k=>val(k).split('\n').map(s=>s.trim()).filter(Boolean);
+  onSubmit(()=>[badVideo(),!val('f_cat')&&['f_cat','카테고리를 골라 주세요.'],val('f_cat')===NEW&&!val('f_new')&&['f_new','새 카테고리 이름을 입력해 주세요.'],!val('f_t')&&['f_t','강의명을 입력해 주세요.']],()=>{
+    const key=id||newId('a'),t=val('f_t'),nk=val('f_cat')===NEW&&val('f_new'),kid=newId('k');
+    return commit(`강의 ${id?'수정':'추가'}: ${t}`,d=>{
+      let cat=val('f_cat');
+      if(nk){const same=d.cats.find(k=>k.name===nk);if(same)cat=same.id;else d.cats.push({id:cat=kid,name:nk,g:nk[0]});}
+      let c=d.courses.find(c=>c.id===key);
+      if(id&&!c)throw new Error('이 강의가 이미 삭제되었습니다.');
+      if(!c)d.courses.push(c={id:key});
+      else if(c.cat!==cat)d.courses.push(...d.courses.splice(d.courses.indexOf(c),1));   // 옮긴 카테고리의 맨 아래로
+      unfold(cat);setOn(Object.assign(c,{cat,t,yt:val('f_yt'),l:lines('f_l'),w:lines('f_w')}));
+    },`‘${t}’ ${id?'저장했습니다.':'추가했습니다.'}`,'course'+key);
+  });
+}
+function bannerDlg(id){
+  const x=find('banner',id)||{t:'',yt:'',link:''};
+  openDlg(`<form novalidate><h2 id="dlgT">배너 영상 ${id?'수정':'추가'}</h2>
+    ${videoField(x.yt,'‘일부 공개’로 올린 주소를 붙여 넣으세요. 30초 안팎의 가로 영상이 좋습니다.')}
+    <div class="f"><label for="f_t">제목</label><input id="f_t" value="${esc(x.t)}" placeholder="예: 황영일 변호사의 실무 강의 소개"><span class="hint">영상 아래에 보입니다.</span></div>
+    <div class="f"><label for="f_link">연결할 강의 (선택)</label><select id="f_link"><option value="">연결 안 함</option>${data.cats.map(k=>`<optgroup label="${esc(k.name)}">${data.courses.filter(c=>c.cat===k.id).map(c=>`<option value="${esc(c.id)}"${c.id===x.link?' selected':''}>${esc(c.t)}</option>`).join('')}</optgroup>`).join('')}</select><span class="hint">고르면 배너에 그 강의로 가는 버튼이 생깁니다.</span></div>
+    ${showBox(x)}${foot('banner',id)}</form>`);
+  watchVideo();
+  onSubmit(()=>[badVideo(1),!val('f_t')&&['f_t','제목을 입력해 주세요.']],()=>{
+    const key=id||newId('b'),t=val('f_t');
+    return commit(`배너 ${id?'수정':'추가'}: ${t}`,d=>{
+      let b=d.banners.find(b=>b.id===key);
+      if(id&&!b)throw new Error('이 배너가 이미 삭제되었습니다.');
+      if(!b)d.banners.push(b={id:key});
+      setOn(Object.assign(b,{t,yt:val('f_yt'),link:val('f_link')}));
+    },`배너 ‘${t}’ ${id?'저장했습니다.':'추가했습니다.'}`,'banner'+key);
+  });
+}
+function catDlg(id){
+  const x=find('cat',id)||{name:'',g:''};
+  openDlg(`<form novalidate><h2 id="dlgT">카테고리 ${id?'수정':'추가'}</h2>
+    <div class="f"><label for="f_t">이름</label><input id="f_t" value="${esc(x.name)}" placeholder="예: 형사"></div>
+    <div class="f"><label for="f_g">대표 글자 (한 글자, 선택)</label><input id="f_g" value="${esc(x.g)}" maxlength="2" style="width:90px"><span class="hint">이 분야 옆에 크게 보이는 한 글자입니다. 비우면 이름의 첫 글자를 씁니다.</span></div>
+    <div class="f"><label for="f_q">이 분야의 질문 (선택)</label><input id="f_q" value="${esc(x.q)}" placeholder="예: 약속은 왜 지켜야 하는가"></div>
+    <div class="f"><label for="f_d">질문을 풀어 주는 짧은 글 (선택)</label><textarea id="f_d" rows="5">${esc(x.d)}</textarea><span class="hint">법과 인문학을 잇는 글입니다. 서너 문장이 읽기 좋습니다.</span></div>
+    <details class="more"${x.a||x.c||x.p?' open':''}><summary>조문과 사건 적기 (선택)</summary><div class="view">
+      <div class="f"><label for="f_a">핵심 조문</label><textarea id="f_a" rows="2" style="min-height:70px">${esc(x.a)}</textarea></div>
+      <div class="f"><label for="f_c">강사가 맡은 사건이나 업무</label><input id="f_c" value="${esc(x.c)}"></div>
+      <div class="f"><label for="f_p">사건이 갈린 지점</label><input id="f_p" value="${esc(x.p)}"><span class="hint">무엇이 결과를 갈랐는지 한 문장으로 적습니다.</span></div></div></details>
+    ${showBox(x)}<p class="hint">숨기면 이 카테고리의 강의도 모두 사이트에서 보이지 않습니다.</p>${foot('cat',id)}</form>`);
+  onSubmit(()=>[!val('f_t')&&['f_t','이름을 입력해 주세요.'],data.cats.some(k=>k.name===val('f_t')&&k.id!==id)&&['f_t','이미 있는 이름입니다. 다른 이름을 입력해 주세요.']],()=>{
+    const key=id||newId('k'),name=val('f_t');
+    return commit(`카테고리 ${id?'수정':'추가'}: ${name}`,d=>{
+      let k=d.cats.find(k=>k.id===key);
+      if(id&&!k)throw new Error('이 카테고리가 이미 삭제되었습니다.');
+      if(!k)d.cats.push(k={id:key});
+      setOn(Object.assign(k,{name,g:[...val('f_g')||name][0],q:val('f_q'),d:val('f_d'),a:val('f_a'),c:val('f_c'),p:val('f_p')}));
+    },`카테고리 ‘${name}’ ${id?'저장했습니다.':'추가했습니다.'}`,'cat'+key);
+  });
+}
+function catDel(k){
+  const n=data.courses.filter(c=>c.cat===k.id).length,rest=data.cats.filter(c=>c.id!==k.id);
+  openDlg(`<form novalidate><h2 id="dlgT">‘${esc(k.name)}’ 카테고리 삭제</h2><p>이 카테고리에 강의 ${n}개가 있습니다. 강의를 어떻게 할까요?</p>
+    <div class="f"><label for="f_to">강의 처리</label><select id="f_to">${rest.map(c=>`<option value="${esc(c.id)}">‘${esc(c.name)}’(으)로 옮기기</option>`).join('')}<option value="">강의 ${n}개도 함께 삭제</option></select></div>
+    <p class="msg" role="status"></p><div class="acts"><button class="btn bad" type="submit">카테고리 삭제</button><button class="btn" type="button" data-close>닫기</button></div></form>`);
+  onSubmit(()=>[],()=>{const to=val('f_to');return commit(`카테고리 삭제: ${k.name}`,d=>{
+    if(to&&!d.cats.some(c=>c.id===to))throw new Error('옮길 카테고리가 없습니다. 새로고침해 주세요.');
+    if(to){const mv=d.courses.filter(c=>c.cat===k.id);d.courses=[...d.courses.filter(c=>c.cat!==k.id),...mv.map(c=>({...c,cat:to}))];}
+    else drop(d,d.courses.filter(c=>c.cat===k.id).map(c=>c.id));
+    dropCat(d,k.id);
+  },`카테고리 ‘${k.name}’ 삭제했습니다.`);});
 }
 
 // ── 신청 창 ──
+const mail=a=>`mailto:${encodeURIComponent(a.email).replace('%40','@')}?subject=${encodeURIComponent('[법무실무 클래스] 수강 신청 안내')}&body=${encodeURIComponent(`${a.name}님, 안녕하세요.\n「${titleOf(a)}」 수강을 신청해 주셔서 감사합니다.\n\n`)}`;
 function appDlg(id){
   const a=apps.find(a=>a.id===id);if(!a)return;
   openDlg(`<form><div class="top"><h2 id="dlgT">${esc(a.name)}</h2>${tag(a.status)}</div>
     <dl class="info"><dt>강의</dt><dd>${esc(titleOf(a))}</dd><dt>회사</dt><dd>${esc(a.company||'-')}</dd>
-      <dt>이메일</dt><dd><a href="mailto:${esc(encodeURIComponent(a.email).replace('%40','@'))}">${esc(a.email)}</a></dd><dt>연락처</dt><dd><a href="tel:${esc(a.phone.replace(/[^\d+]/g,''))}">${esc(a.phone)}</a></dd>
+      <dt>이메일</dt><dd>${esc(a.email)}</dd><dt>연락처</dt><dd><a href="tel:${esc(a.phone.replace(/[^\d+]/g,''))}">${esc(a.phone)}</a></dd>
       <dt>인원</dt><dd>${esc(a.people||'-')}</dd><dt>알게 된 경로</dt><dd>${esc(a.route||'-')}</dd><dt>신청일</dt><dd>${when(a.at)}</dd><dt>문의 사항</dt><dd>${esc(a.message||'-')}</dd></dl>
     <div class="f"><label for="s_st">처리 상태</label><select id="s_st">${Object.entries(STATUS).map(([k,l])=>`<option value="${k}"${k===a.status?' selected':''}>${l}</option>`).join('')}</select></div>
     <div class="f"><label for="s_memo">메모 (관리자만 봅니다)</label><textarea id="s_memo">${esc(a.memo)}</textarea></div>
+    <div class="acts"><a class="btn" href="${esc(mail(a))}">메일 쓰기</a><a class="btn" href="tel:${esc(a.phone.replace(/[^\d+]/g,''))}">전화하기</a></div>
     <p class="msg" role="status"></p>
     <div class="acts"><button class="btn main" type="submit">저장</button><button class="btn" type="button" data-close>닫기</button><button class="btn bad sp" type="button" id="s_x">신청 삭제</button></div>
   </form>`);
   const f=dlg.querySelector('form'),out=f.querySelector('.msg');
   f.addEventListener('submit',e=>{e.preventDefault();busy(f.querySelector('[type=submit]'),out,async()=>{
     const status=$('s_st').value,memo=$('s_memo').value;
-    await api('app-set',{id,status,memo});Object.assign(a,{status,memo});dlg.close();render();
+    await api('app-set',{id,status,memo});Object.assign(a,{status,memo});dirty=false;dlg.close();render();toast('저장했습니다.');
   });});
-  twice($('s_x'),out,async()=>{await api('app-del',{id});apps=apps.filter(a=>a.id!==id);dlg.close();render();});
+  twice($('s_x'),out,async()=>{await api('app-del',{id});apps=apps.filter(a=>a.id!==id);dirty=false;dlg.close();render();toast('신청을 삭제했습니다.');});
 }
 function csv(){
   // 수식으로 시작하는 글이 엑셀에서 실행되지 않게 앞에 '를 붙입니다.
@@ -519,8 +872,8 @@ function csv(){
   const u=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv'}));
   const l=document.createElement('a');l.href=u;l.download=`수강신청_${today}.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(u),1e4);
 }
-$('mOpen').addEventListener('click',()=>$('man').showModal());
-for(const d of [dlg,$('man')])d.addEventListener('click',e=>{if(e.target.closest('[data-close]')||(e.target===d&&d===$('man')))d.close();});
+for(const k of ['mOpen','mOpen2'])$(k).addEventListener('click',()=>$('man').showModal());
+$('man').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===$('man'))$('man').close();});
 
 // ── 시작 ──
 if(code)history.replaceState(null,'',location.pathname);

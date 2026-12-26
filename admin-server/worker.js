@@ -1,5 +1,5 @@
 // 강의 사이트 서버 (Cloudflare Worker: yeonwoo-admin)
-// 강의 목록, 수강 신청, 샘플 조회수를 보관합니다. 강의 목록은 누구나 읽을 수 있고, 나머지는 로그인한 관리자만 봅니다.
+// 첫 화면 배너, 카테고리, 강의 목록, 수강 신청, 샘플 조회수를 보관합니다. 강의 목록은 누구나 읽을 수 있고, 나머지는 로그인한 관리자만 봅니다.
 // 계정: 대표(admin)는 전부, 운영자는 강의·조회수·신청만 다룹니다. 계정 관리와 작업 기록은 대표만 봅니다.
 // 비밀번호는 원문 대신 되돌릴 수 없는 해시로만 저장합니다.
 // 비밀번호를 잊었을 때: 임의의 코드를 만들어 RESET_HASH(코드의 SHA-256, base64)와 RESET_EXP(만료 시각, ms)를
@@ -51,22 +51,26 @@ function checkPw(v) {
   if (WEAK.has(p.toLowerCase()) || /^(.)\1+$/.test(p)) throw new Fail(400, '너무 흔한 비밀번호입니다. 다른 것으로 정해 주세요.');
   return p;
 }
-// 정해진 모양의 값만 저장되도록 새로 만들어 돌려줍니다.
+// 정해진 모양의 값만 저장되도록 새로 만들어 돌려줍니다. 배열 순서가 사이트에 보이는 순서입니다.
 function clean(d) {
-  if (!d || typeof d !== 'object' || !d.videos || typeof d.videos !== 'object' || !Array.isArray(d.courses) || d.courses.length > 500) throw new Fail(400, '저장할 내용의 형식이 맞지 않습니다.');
-  const lines = a => { if (!Array.isArray(a) || a.length > 200) throw new Fail(400, '저장할 내용의 형식이 맞지 않습니다.'); return a.map(s => str(s, 500)); };
-  const text = v => { if (typeof v !== 'string' || !v.trim()) throw new Fail(400, '분야와 강의명을 적어 주세요.'); return str(v, 300); };
-  const out = {
-    videos: Object.fromEntries(Object.entries(d.videos).map(([k, v]) => [str(k, 60), str(v, 500)])),
-    courses: d.courses.map(c => ({ id: str(c?.id, 60), cat: str(c.cat, 100), t: str(c.t, 300), g: str(c.g, 10), yt: str(c.yt ?? '', 500), w: lines(c.w ?? []), l: lines(c.l ?? []) })),
+  const bad = () => { throw new Fail(400, '저장할 내용의 형식이 맞지 않습니다.'); };
+  if (d?.v !== 2) throw new Fail(409, '관리자 화면이 새로 바뀌었습니다. 페이지를 새로고침한 뒤 다시 저장해 주세요.');
+  const list = (a, max) => Array.isArray(a) && a.length <= max ? a : bad();
+  const lines = a => list(a ?? [], 200).map(s => str(s, 500));
+  const id = v => /^[\w-]{1,60}$/.test(str(v, 60)) ? v : bad();
+  const name = (v, max, what) => need(v ?? '', max, what);
+  const unique = a => new Set(a.map(x => x.id)).size === a.length ? a : bad();
+  const off = x => x.off ? { off: 1 } : {};
+  const one = {
+    cat: c => ({ id: id(c?.id), name: name(c.name, 100, '카테고리 이름'), g: str(c.g ?? '', 10), q: str(c.q ?? '', 200), d: str(c.d ?? '', 2000), a: str(c.a ?? '', 500), c: str(c.c ?? '', 300), p: str(c.p ?? '', 300), ...off(c) }),
+    course: c => ({ id: id(c?.id), cat: id(c.cat), t: name(c.t, 300, '강의명'), yt: str(c.yt ?? '', 500), l: lines(c.l), w: lines(c.w), ...off(c) }),
+    banner: b => ({ id: id(b?.id), t: name(b.t, 300, '배너 제목'), yt: name(b.yt, 500, '유튜브 주소'), link: str(b.link ?? '', 60), ...off(b) }),
   };
-  // base: 기본 강의에서 고친 내용, hidden: 사이트에서 숨긴 강의 id. 이 값을 모르는 옛 화면이 저장하면 그대로 둡니다.
-  if (d.base !== undefined) {
-    if (!d.base || typeof d.base !== 'object') throw new Fail(400, '저장할 내용의 형식이 맞지 않습니다.');
-    out.base = Object.fromEntries(Object.entries(d.base).map(([k, c]) => [str(k, 60), { cat: text(c?.cat), t: text(c.t), w: lines(c.w ?? []), l: lines(c.l ?? []) }]));
-  }
-  if (d.hidden !== undefined) out.hidden = lines(d.hidden);
-  return out;
+  const cats = unique(list(d.cats, 100).map(one.cat)), courses = unique(list(d.courses, 500).map(one.course)), banners = unique(list(d.banners, 20).map(one.banner));
+  if (courses.some(c => !cats.some(k => k.id === c.cat))) throw new Fail(400, '강의의 카테고리를 찾을 수 없습니다. 새로고침한 뒤 다시 시도해 주세요.');
+  // 지운 항목은 30일 동안 되살릴 수 있습니다.
+  const trash = list(d.trash ?? [], 1000).filter(t => t?.at > Date.now() - 30 * DAY).slice(-100).map(t => ({ kind: Object.hasOwn(one, t.kind) ? t.kind : bad(), at: Number(t.at), x: one[t.kind](t.x) }));
+  return { v: 2, banners, cats, courses, trash };
 }
 const day = t => new Date(t + 9 * HOUR).toISOString().slice(0, 10);   // 한국 날짜
 const need = (v, max, name) => { const t = str(v, max).trim(); if (!t) throw new Fail(400, `${name} 항목을 확인해 주세요.`); return t; };
@@ -170,12 +174,17 @@ export class Admin extends DurableObject {
     return this.open(id);
   }
   async lectures() { return (await this.ctx.storage.get('lectures')) || { data: null, rev: 0 }; }
-  // 누구나 받는 목록에서는 숨긴 강의의 내용을 뺍니다.
+  // 누구나 받는 목록에서는 숨긴 배너, 카테고리, 강의를 뺍니다.
   async published() {
-    const { data: d } = await this.lectures(), hide = new Set(d?.hidden);
-    if (!hide.size) return d;
-    const open = o => Object.fromEntries(Object.entries(o || {}).filter(([k]) => !hide.has(k)));
-    return { ...d, videos: open(d.videos), base: open(d.base), courses: d.courses.filter(c => !hide.has(c.id)) };
+    const { data: d } = await this.lectures();
+    if (!d) return null;
+    if (d.v !== 2) {   // 2026-12-25 이전 방식으로 저장된 내용
+      const hide = new Set(d.hidden), open = o => Object.fromEntries(Object.entries(o || {}).filter(([k]) => !hide.has(k)));
+      return { ...d, videos: open(d.videos), base: open(d.base), courses: d.courses.filter(c => !hide.has(c.id)) };
+    }
+    const on = a => a.filter(x => !x.off), cats = on(d.cats);
+    const courses = on(d.courses).filter(c => cats.some(k => k.id === c.cat));
+    return { v: 2, banners: on(d.banners).map(b => courses.some(c => c.id === b.link) ? b : { ...b, link: '' }), cats, courses };
   }
   async apply(b, ip) {
     if (b.website) return {};   // 사람에게 보이지 않는 칸을 채우면 자동 프로그램으로 보고 저장하지 않습니다.
@@ -191,7 +200,7 @@ export class Admin extends DurableObject {
   }
   async view(b, ip) {
     const course = str(b.course, 60), d = await this.published();
-    if (!(d?.videos[course] || d?.courses.find(c => c.id === course)?.yt)) return {};   // 샘플 영상이 있는 강의만 셉니다.
+    if (!(d?.videos?.[course] || d?.courses.find(c => c.id === course)?.yt)) return {};   // 샘플 영상이 있는 강의만 셉니다.
     const k = await sha(`${need(b.visitor, 60, '방문자')}:${course}`), now = Date.now();
     if (this.rows('SELECT 1 FROM seen WHERE k = ? AND at > ?', k, now - VIEW_GAP).length) return {};
     await this.limit(`v:${await sha(ip)}`, VIEW_PER_IP, HOUR, '잠시 뒤 다시 시도해 주세요.');
@@ -229,13 +238,22 @@ export class Admin extends DurableObject {
       case 'write': {
         const me = await this.signedIn(b.session), data = clean(b.data), what = str(b.note ?? '강의 저장', 400);
         return s.transaction(async () => {
-          const { data: old, rev } = await this.lectures();
+          const { rev } = await this.lectures();
           if (b.rev !== rev) return { conflict: true };
-          for (const k of ['base', 'hidden']) if (data[k] === undefined && old?.[k]) data[k] = old[k];
           await s.put('lectures', { data, rev: rev + 1 });
           this.note(me.id, what);
-          return { ok: true };
+          return { ok: true, rev: rev + 1 };
         });
+      }
+      // 유튜브 주소가 재생되는 영상인지 보고 제목을 돌려줍니다. 확인하지 못해도 등록은 할 수 있습니다.
+      case 'video': {
+        await this.signedIn(b.session);
+        if (!/^[\w-]{11}$/.test(str(b.video, 11))) throw new Fail(400, '유튜브 주소를 확인해 주세요.');
+        try {
+          const r = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v=' + b.video)}`, { signal: AbortSignal.timeout(6000) });
+          if (r.ok) return { state: 'ok', title: String((await r.json()).title || '').slice(0, 300) };
+          return { state: r.status === 401 || r.status === 403 ? 'private' : r.status === 400 || r.status === 404 ? 'missing' : 'unknown' };
+        } catch { return { state: 'unknown' }; }
       }
       case 'inbox': {
         await this.signedIn(b.session);
